@@ -9,6 +9,23 @@ export const PRO_QUOTA = {
   maxEventCategories: 10,
 } as const
 
+export const BASIC_PLAN = {
+  minDeposit: 50,
+  maxDeposit: 5000,
+} as const
+
+export const MASTER_PLAN = {
+  minDeposit: 2000,
+  maxDeposit: 40000,
+} as const
+
+export const SUPER_PLAN = {
+  minDeposit: 5000,
+  maxDeposit: 1000000,
+} as const
+
+
+
 export const PRICING_TIERS = [
   {
     title: "Basic",

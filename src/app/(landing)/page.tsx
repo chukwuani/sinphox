@@ -1,3 +1,5 @@
+"use client"
+
 import Hero from "@/components/hero"
 import Pricing from "@/components/pricing"
 import About from "@/components/about"

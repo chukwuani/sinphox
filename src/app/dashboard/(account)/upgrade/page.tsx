@@ -8,7 +8,7 @@ const Page = async () => {
   const auth = await currentUser()
 
   if (!auth) {
-    redirect("/sign-in")
+    redirect("/login")
   }
 
   const user = await db.user.findUnique({
@@ -16,7 +16,7 @@ const Page = async () => {
   })
 
   if (!user) {
-    redirect("/sign-in")
+    redirect("/login")
   }
 
   return (

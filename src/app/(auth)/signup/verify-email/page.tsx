@@ -27,7 +27,7 @@ const VerifyEmail = ({ searchParams }: searchParams) => {
 
   return (
     <section className="h-screen flex items-center justify-center">
-      <Card className="mx-auto max-w-sm z-10">
+      <Card className="mx-auto max-w-sm z-10 bg-white border border-border rounded-3xl shadow-none">
         <CardHeader>
           <CardTitle className="text-xl">Email Verification</CardTitle>
           <CardDescription>
@@ -46,7 +46,7 @@ const VerifyEmail = ({ searchParams }: searchParams) => {
               <BackBtn />
             </div>
 
-            <div className="text-center text-sm">
+            <div className="text-center text-xs text-muted-foreground">
               Already have an account?{" "}
               <Link href="/login" className="underline">
                 Sign in

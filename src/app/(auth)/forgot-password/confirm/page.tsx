@@ -24,7 +24,7 @@ const ResetPasswordConfirm = ({ searchParams }: searchParams) => {
 
   return (
     <section className="h-screen flex items-center justify-center">
-      <Card className="mx-auto max-w-sm z-10">
+      <Card className="mx-auto max-w-sm z-10 shadow-none bg-white border border-border rounded-3xl">
         <CardHeader>
           <CardTitle className="text-2xl">Password Reset</CardTitle>
           <CardDescription>

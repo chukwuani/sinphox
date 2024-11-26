@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default function LoginPage() {
   return (
     <section className="h-screen flex items-center justify-center">
-      <Card className="mx-auto max-w-sm z-10">
+      <Card className="mx-auto max-w-sm z-10 bg-white border border-border rounded-3xl shadow-none">
         <CardHeader>
           <CardTitle className="text-2xl">Sign in to widdie</CardTitle>
           <CardDescription>
@@ -39,7 +39,7 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <div className="mt-4 text-center text-sm">
+          <div className="mt-4 text-center text-xs text-muted-foreground">
             Don&apos;t have an account?{" "}
             <Link href="/signup" className="underline">
               Sign up

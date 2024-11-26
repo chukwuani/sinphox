@@ -105,6 +105,7 @@ const SignupForm = () => {
         <div className="grid gap-2">
           <Label htmlFor="first-name">First name</Label>
           <Input
+            className="bg-slate-50 border-0"
             {...register("firstname", { required: true })}
             type="text"
             id="first-name"
@@ -116,6 +117,7 @@ const SignupForm = () => {
         <div className="grid gap-2">
           <Label htmlFor="last-name">Last name</Label>
           <Input
+            className="bg-slate-50 border-0"
             {...register("lastname", { required: true })}
             type="text"
             id="last-name"
@@ -128,6 +130,7 @@ const SignupForm = () => {
       <div className="grid gap-2">
         <Label htmlFor="email">Email</Label>
         <Input
+          className="bg-slate-50 border-0"
           {...register("email", { required: true })}
           type="email"
           id="email"
@@ -141,10 +144,11 @@ const SignupForm = () => {
 
         <section className="flex items-center relative">
           <Input
-            className="pr-8"
+            className="bg-slate-50 border-0 pr-8"
             {...register("password", { required: true })}
             type={showPassword ? "text" : "password"}
             id="password"
+            placeholder="!wP3&zM7#kD2$qS"
             required
           />
 

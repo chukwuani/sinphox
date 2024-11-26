@@ -91,6 +91,7 @@ const LoginForm = () => {
       <div className="grid gap-2">
         <Label htmlFor="email">Email</Label>
         <Input
+          className="bg-slate-50 border-0"
           {...register("email", { required: true })}
           id="email"
           type="email"
@@ -104,7 +105,7 @@ const LoginForm = () => {
           <Label htmlFor="password">Password</Label>
           <Link
             href="/forgot-password"
-            className="ml-auto inline-block text-sm underline"
+            className="ml-auto inline-block text-xs underline"
           >
             Forgot your password?
           </Link>
@@ -112,9 +113,10 @@ const LoginForm = () => {
 
         <section className="flex items-center relative">
           <Input
+            className="bg-slate-50 border-0 pr-8"
             {...register("password", { required: true })}
-            className="pr-8"
             id="password"
+            placeholder="!wP3&zM7#kD2$qS"
             type={showPassword ? "text" : "password"}
             required
           />

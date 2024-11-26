@@ -321,7 +321,7 @@ export const CategoryPageContent = ({
           </div>
         </div>
 
-        <Card contentClassName="px-6 py-4">
+        <Card className="px-6 py-4">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (

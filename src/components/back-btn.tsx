@@ -9,7 +9,7 @@ const BackBtn = () => {
   return (
     <Button
       onClick={router.back}
-      variant="ghost"
+      variant="outline"
       type="submit"
       className="w-full"
     >

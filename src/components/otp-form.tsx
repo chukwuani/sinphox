@@ -48,7 +48,7 @@ const OtpForm = () => {
             description: "Your account has been verified. Welcome",
           })
 
-          router.push("/settings")
+          router.push("/subscribe")
         }
       } catch (error: any) {
         toast.error("Verification failed", {

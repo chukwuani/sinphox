@@ -101,20 +101,15 @@ const ResetPasswordForm = () => {
       <div className="grid gap-2">
         <Label htmlFor="password">Reset Code</Label>
 
-        <section className="flex items-center relative">
-          <Input
-            className="pr-8"
-            {...register("code")}
-            id="code"
-            type="text"
-            required
-          />
-
-          <ViewPassword
-            showPassword={showPassword}
-            setShowPassword={setShowPassword}
-          />
-        </section>
+        <Input
+          className="bg-slate-50 border-0"
+          {...register("code")}
+          id="code"
+          type="text"
+          placeholder="567489"
+          autoComplete="off"
+          required
+        />
       </div>
 
       <div className="grid gap-2">
@@ -122,9 +117,10 @@ const ResetPasswordForm = () => {
 
         <section className="flex items-center relative">
           <Input
-            className="pr-8"
+            className="bg-slate-50 border-0 pr-8"
             {...register("password")}
             id="password"
+            placeholder="!wP3&zM7#kD2$qS"
             type={showPassword ? "text" : "password"}
             required
           />
@@ -141,9 +137,10 @@ const ResetPasswordForm = () => {
 
         <section className="flex items-center relative">
           <Input
-            className="pr-8"
+            className="bg-slate-50 border-0 pr-8"
             {...register("confirmPassword")}
             id="passwordConfirm"
+            placeholder="!wP3&zM7#kD2$qS"
             type={showPasswordConfirm ? "text" : "password"}
             required
           />
