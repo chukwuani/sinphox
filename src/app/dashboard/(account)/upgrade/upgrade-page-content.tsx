@@ -23,10 +23,7 @@ export const UpgradePageContent = ({ plan }: { plan: Plan }) => {
 
   const { data: usageData } = useQuery({
     queryKey: ["usage"],
-    queryFn: async () => {
-      const res = await client.project.getUsage.$get()
-      return await res.json()
-    },
+    queryFn: async () => {},
   })
 
   return (
