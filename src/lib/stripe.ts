@@ -1,9 +1,12 @@
 import Stripe from "stripe"
 
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY ?? "", {
-  apiVersion: "2024-10-28.acacia",
-  typescript: true,
-})
+export const stripe = new Stripe(
+  "sk_test_51MehMTCUyFKK69CEgz05EP4yBl11bMcEM39sYWWZzzjzvjeNjA3qEANbNeSltLVBO6bppwSo74ExTlO6WM1P7rcQ00pvmhdCP0",
+  {
+    apiVersion: "2024-10-28.acacia",
+    typescript: true,
+  }
+)
 
 export const createCheckoutSession = async ({
   userEmail,
