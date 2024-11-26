@@ -15,7 +15,6 @@ const app = new Hono().basePath("/api").use(cors())
  */
 const appRouter = app
   .route("/auth", authRouter)
-  .route("/category", categoryRouter)
   .route("/payment", paymentRouter)
   .route("/project", projectRouter)
 
