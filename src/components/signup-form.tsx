@@ -15,6 +15,7 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { useSignUp } from "@clerk/nextjs"
+import { ClerkAPIError } from "@clerk/types"
 
 const signupSchema = z.object({
   firstname: z
@@ -25,6 +26,11 @@ const signupSchema = z.object({
   lastname: z
     .string({
       message: "Please enter a lastname",
+    })
+    .min(1),
+  username: z
+    .string({
+      message: "Please enter a username",
     })
     .min(1),
   email: z.string().email({
@@ -61,6 +67,7 @@ const SignupForm = () => {
     defaultValues: {
       firstname: "",
       lastname: "",
+      username: "",
       email: "",
       password: "",
     },
@@ -74,6 +81,7 @@ const SignupForm = () => {
         await signUp.create({
           firstName: data.firstname,
           lastName: data.lastname,
+          username: data.username,
           emailAddress: data.email,
           password: data.password,
         })
@@ -90,10 +98,13 @@ const SignupForm = () => {
 
         router.push(`/signup/verify-email?email=${data.email}`)
       } catch (error: any) {
+        let clerkErr: ClerkAPIError = JSON.parse(JSON.stringify(error, null, 2))
+          .errors[0]
+
         console.log(error)
 
         toast.error("Signup Failed!", {
-          description: JSON.stringify(error, null, 2),
+          description: clerkErr.longMessage,
         })
       }
     })
@@ -125,6 +136,18 @@ const SignupForm = () => {
             required
           />
         </div>
+      </div>
+
+      <div className="grid gap-2">
+        <Label htmlFor="username">Username</Label>
+        <Input
+          className="bg-slate-50 border-0"
+          {...register("username", { required: true })}
+          type="text"
+          id="username"
+          placeholder="MidnightFrost23"
+          required
+        />
       </div>
 
       <div className="grid gap-2">

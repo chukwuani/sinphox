@@ -23,7 +23,7 @@ const ResetPasswordConfirm = ({ searchParams }: searchParams) => {
   const resetToken = searchParams.token
 
   return (
-    <section className="h-screen flex items-center justify-center">
+    <section className="h-screen flex items-center justify-center px-6">
       <Card className="mx-auto max-w-sm z-10 shadow-none bg-white border border-border rounded-3xl">
         <CardHeader>
           <CardTitle className="text-2xl">Password Reset</CardTitle>

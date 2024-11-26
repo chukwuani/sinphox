@@ -28,7 +28,7 @@ const Pricing = () => {
           <div
             key={index}
             className={cn(
-              "w-full rounded-3xl border border-[#F1F1F1] bg-white p-10 shadow-[0_7px_14px_#EAEAEA]",
+              "w-full rounded-3xl border border-[#F1F1F1] bg-white p-[2.3rem] shadow-[0_7px_14px_#EAEAEA]",
               tier.inverse === true && "bg-brand-600 text-white"
             )}
           >
@@ -71,15 +71,21 @@ const Pricing = () => {
               {tier.features.map((feature, index) => (
                 <li
                   key={index}
-                  className="flex items-center gap-4 text-sm/6 font-san capitalize"
+                  className="flex items-center gap-4 text-sm/6 font-san"
                 >
-                  {tier.popular ? (
-                    <Icons.check fill="white" className="size-5" />
-                  ) : (
-                    <Icons.check fill="#3659B1" className="size-5" />
-                  )}
+                  <div className="min-w-5">
+                    {tier.popular ? (
+                      <Icons.check fill="white" size={20} className="size-5" />
+                    ) : (
+                      <Icons.check
+                        fill="#3659B1"
+                        size={20}
+                        className="size-5"
+                      />
+                    )}
+                  </div>
 
-                  <span>{feature}</span>
+                  <p>{feature}</p>
                 </li>
               ))}
             </ul>

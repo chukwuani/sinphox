@@ -24,8 +24,6 @@ export const SUPER_PLAN = {
   maxDeposit: 1000000,
 } as const
 
-
-
 export const PRICING_TIERS = [
   {
     title: "Basic",
@@ -35,11 +33,11 @@ export const PRICING_TIERS = [
     popular: false,
     inverse: false,
     features: [
-      "Min deposit: $50",
-      "Max deposit: $5000",
-      "10% weekly ROI",
-      "10% referral commission",
-      "Standard support",
+      "The minimum deposit to get started is $50",
+      "The maximum deposit allowed is $5000",
+      "Enjoy 10% weekly ROI",
+      "Earn a 10% referral commission",
+      "Standard customer support",
     ],
   },
   {
@@ -50,11 +48,11 @@ export const PRICING_TIERS = [
     popular: true,
     inverse: true,
     features: [
-      "Min deposit: $2000",
-      "Max deposit: $40,000",
-      "25% weekly ROI",
-      "10% referral commission",
-      "Priority support",
+      "The minimum deposit to get started is $2000",
+      "The maximum deposit allowed is $40,000",
+      "Enjoy 25% weekly ROI",
+      "Earn a 10% referral commission",
+      "Priority customer support",
     ],
   },
   {
@@ -65,10 +63,10 @@ export const PRICING_TIERS = [
     popular: false,
     inverse: false,
     features: [
-      "Min deposit: $5,000",
-      "Max deposit: $1,000,000",
-      "50% weekly ROI",
-      "10% referral commission",
+      "The minimum deposit to get started is $5,000",
+      "The maximum deposit allowed is $1,000,000",
+      "Enjoy 50% weekly ROI",
+      "Earn a 10% referral commission",
       "24/7 customer support",
     ],
   },

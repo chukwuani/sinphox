@@ -11,7 +11,7 @@ export default function Steps() {
     },
     {
       id: "02",
-      title: "Regular Reporting",
+      title: "Weekly Returns",
       description:
         "Watch your investment grow each week with reliable, high-yield returns, offering you steady passive income",
       imgSrc: "/ref.svg",

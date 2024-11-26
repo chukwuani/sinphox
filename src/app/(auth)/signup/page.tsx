@@ -8,8 +8,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import GoogleBtn from "@/components/google-btn"
-import FacebookBtn from "@/components/facebook-btn"
 import SignupForm from "@/components/signup-form"
 
 export const metadata: Metadata = {
@@ -19,10 +17,10 @@ export const metadata: Metadata = {
 
 export default function SignupPage() {
   return (
-    <section className="h-screen flex items-center justify-center">
+    <section className="h-screen flex items-center justify-center px-6">
       <Card className="mx-auto max-w-md z-10 bg-white border border-border rounded-3xl shadow-none">
         <CardHeader>
-          <CardTitle className="text-xl">Sign Up</CardTitle>
+          <CardTitle className="text-xl">Sign up to widdie</CardTitle>
           <CardDescription>
             Enter your information to create an account
           </CardDescription>
@@ -31,12 +29,6 @@ export default function SignupPage() {
         <CardContent>
           <div className="grid gap-4">
             <SignupForm />
-
-            <div className="flex items-center w-full gap-x-2">
-              <GoogleBtn />
-
-              <FacebookBtn />
-            </div>
           </div>
 
           <p className="mt-4 text-center max-w-[260px] mx-auto items-center text-xs text-muted-foreground">
@@ -54,7 +46,7 @@ export default function SignupPage() {
           <div className="mt-4 text-center text-xs text-muted-foreground">
             Already have an account?{" "}
             <Link href="/login" className="underline">
-              Sign in
+              Login
             </Link>
           </div>
         </CardContent>

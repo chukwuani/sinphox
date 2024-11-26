@@ -89,6 +89,8 @@ const ResetPasswordForm = () => {
           console.error(attemptFirstFactor)
         }
       } catch (error: any) {
+        console.log(error)
+
         toast.error("Request Failed", {
           description: "An error occurred! Please try again",
         })

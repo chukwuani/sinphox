@@ -41,7 +41,7 @@ export default function SubscriptionPage() {
   }
 
   return (
-    <div className="h-screen flex items-center justify-center">
+    <div className="h-screen flex items-center justify-center px-6">
       <Card className="mx-auto w-[400px] max-w-md z-10 bg-white border border-border rounded-3xl shadow-none">
         <CardHeader>
           <CardTitle className="text-xl">

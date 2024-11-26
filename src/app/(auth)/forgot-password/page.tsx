@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 const ResetPassword = () => {
   return (
-    <section className="h-screen flex items-center justify-center">
+    <section className="h-screen flex items-center justify-center px-6">
       <Card className="mx-auto max-w-sm z-10 bg-white border border-border rounded-3xl shadow-none">
         <CardHeader>
           <CardTitle className="text-2xl">Trouble logging in?</CardTitle>

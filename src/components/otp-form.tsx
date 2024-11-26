@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/input-otp"
 import { Button } from "@/components/ui/button"
 import { useSignUp } from "@clerk/nextjs"
+import { ClerkAPIError } from "@clerk/types"
 
 const OtpForm = () => {
   const router = useRouter()
@@ -51,8 +52,13 @@ const OtpForm = () => {
           router.push("/subscribe")
         }
       } catch (error: any) {
+        let clerkErr: ClerkAPIError = JSON.parse(JSON.stringify(error, null, 2))
+          .errors[0]
+
+        console.log(error)
+
         toast.error("Verification failed", {
-          description: JSON.stringify(error, null, 2),
+          description: clerkErr.longMessage,
         })
       }
     })

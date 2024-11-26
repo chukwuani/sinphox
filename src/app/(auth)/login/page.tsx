@@ -8,8 +8,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import GoogleBtn from "@/components/google-btn"
-import GithubBtn from "@/components/facebook-btn"
 import LoginForm from "@/components/login-form"
 
 export const metadata: Metadata = {
@@ -19,24 +17,18 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <section className="h-screen flex items-center justify-center">
+    <section className="h-screen flex items-center justify-center px-6">
       <Card className="mx-auto max-w-sm z-10 bg-white border border-border rounded-3xl shadow-none">
         <CardHeader>
-          <CardTitle className="text-2xl">Sign in to widdie</CardTitle>
+          <CardTitle className="text-2xl">Login to widdie</CardTitle>
           <CardDescription>
-            Welcome back! Please sign in to your account to continue
+            Welcome back! Please login to your account to continue
           </CardDescription>
         </CardHeader>
 
         <CardContent>
           <div className="grid gap-4">
             <LoginForm />
-
-            <div className="flex items-center w-full gap-x-2">
-              <GoogleBtn />
-
-              <GithubBtn />
-            </div>
           </div>
 
           <div className="mt-4 text-center text-xs text-muted-foreground">

@@ -38,6 +38,8 @@ const ForgotPasswordForm = () => {
           description: "Good news! We've sent a password reset link",
         })
       } catch (error: any) {
+        console.log(error)
+
         toast.error("Request Failed", {
           description:
             "We encountered an issue while trying to send the password reset email",

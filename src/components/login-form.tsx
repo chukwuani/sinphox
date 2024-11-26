@@ -15,11 +15,17 @@ import { z } from "zod"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useSignIn } from "@clerk/nextjs"
+import { ClerkAPIError } from "@clerk/types"
 
 const loginSchema = z.object({
-  email: z.string().email({
-    message: "Please enter a valid email address",
-  }),
+  username: z
+    .string()
+    .min(4, {
+      message: "Username must be at least 4 characters long",
+    })
+    .max(64, {
+      message: "Username must be at most 64 characters long",
+    }),
   password: z
     .string()
     .min(8, {
@@ -44,7 +50,7 @@ const LoginForm = () => {
     mode: "onChange",
     reValidateMode: "onChange",
     defaultValues: {
-      email: "",
+      username: "",
       password: "",
     },
   })
@@ -60,7 +66,7 @@ const LoginForm = () => {
     startTransition(async () => {
       try {
         const result = await signIn.create({
-          identifier: form.email,
+          identifier: form.username,
           password: form.password,
         })
 
@@ -77,10 +83,13 @@ const LoginForm = () => {
           console.log(result)
         }
       } catch (error: any) {
+        let clerkErr: ClerkAPIError = JSON.parse(JSON.stringify(error, null, 2))
+          .errors[0]
+
         console.log(error)
 
         toast.error("Login Failed!", {
-          description: JSON.stringify(error, null, 2),
+          description: clerkErr.longMessage,
         })
       }
     })
@@ -89,13 +98,13 @@ const LoginForm = () => {
   return (
     <form onSubmit={handleSubmit(handleLogin)} className="grid gap-4">
       <div className="grid gap-2">
-        <Label htmlFor="email">Email</Label>
+        <Label htmlFor="email">Username</Label>
         <Input
           className="bg-slate-50 border-0"
-          {...register("email", { required: true })}
-          id="email"
-          type="email"
-          placeholder="m@example.com"
+          {...register("username", { required: true })}
+          id="username"
+          type="text"
+          placeholder="MidnightFrost23"
           required
         />
       </div>
