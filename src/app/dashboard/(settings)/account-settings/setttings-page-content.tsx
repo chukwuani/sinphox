@@ -17,10 +17,7 @@ export const AccountSettings = ({
   const [discordId, setDiscordId] = useState(initialDiscordId)
 
   const { mutate, isPending } = useMutation({
-    mutationFn: async (discordId: string) => {
-      const res = await client.project.setDiscordID.$post({ discordId })
-      return await res.json()
-    },
+    mutationFn: async (discordId: string) => {},
   })
 
   return (
@@ -45,7 +42,7 @@ export const AccountSettings = ({
 
       <div className="pt-4">
         <Button onClick={() => mutate(discordId)} disabled={isPending}>
-            {isPending ? "Saving..." : "Save Changes"}
+          {isPending ? "Saving..." : "Save Changes"}
         </Button>
       </div>
     </Card>
