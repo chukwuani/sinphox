@@ -47,10 +47,7 @@ export const UpgradePageContent = ({ plan }: { plan: Plan }) => {
           </div>
 
           <div>
-            <p className="text-2xl font-bold">
-              {usageData?.eventsUsed || 0} of{" "}
-              {usageData?.eventsLimit.toLocaleString() || 100}
-            </p>
+            <p className="text-2xl font-bold"></p>
             <p className="text-xs/5 text-muted-foreground">
               Events this period
             </p>
@@ -63,10 +60,7 @@ export const UpgradePageContent = ({ plan }: { plan: Plan }) => {
           </div>
 
           <div>
-            <p className="text-2xl font-bold">
-              {usageData?.categoriesUsed || 0} of{" "}
-              {usageData?.categoriesLimit.toLocaleString() || 10}
-            </p>
+            <p className="text-2xl font-bold"></p>
             <p className="text-xs/5 text-muted-foreground">Active categories</p>
           </div>
         </Card>
@@ -74,11 +68,6 @@ export const UpgradePageContent = ({ plan }: { plan: Plan }) => {
 
       <p className="text-sm text-gray-500">
         Usage will reset{" "}
-        {usageData?.resetDate ? (
-          format(usageData.resetDate, "MMM d, yyyy")
-        ) : (
-          <span className="animate-pulse w-8 h-4 bg-gray-200"></span>
-        )}
         {plan !== "PRO" ? (
           <span
             onClick={() => createCheckoutSession()}
