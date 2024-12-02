@@ -100,7 +100,7 @@ const LoginForm = () => {
       <div className="grid gap-2">
         <Label htmlFor="email">Username</Label>
         <Input
-          className="bg-slate-50 border-0"
+          className="bg-slate-50"
           {...register("username", { required: true })}
           id="username"
           type="text"
@@ -122,7 +122,7 @@ const LoginForm = () => {
 
         <section className="flex items-center relative">
           <Input
-            className="bg-slate-50 border-0 pr-8"
+            className="bg-slate-50 pr-8"
             {...register("password", { required: true })}
             id="password"
             placeholder="!wP3&zM7#kD2$qS"

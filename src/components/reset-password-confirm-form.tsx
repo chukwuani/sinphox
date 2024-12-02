@@ -104,7 +104,7 @@ const ResetPasswordForm = () => {
         <Label htmlFor="password">Reset Code</Label>
 
         <Input
-          className="bg-slate-50 border-0"
+          className="bg-slate-50"
           {...register("code")}
           id="code"
           type="text"
@@ -119,7 +119,7 @@ const ResetPasswordForm = () => {
 
         <section className="flex items-center relative">
           <Input
-            className="bg-slate-50 border-0 pr-8"
+            className="bg-slate-50 pr-8"
             {...register("password")}
             id="password"
             placeholder="!wP3&zM7#kD2$qS"
@@ -139,7 +139,7 @@ const ResetPasswordForm = () => {
 
         <section className="flex items-center relative">
           <Input
-            className="bg-slate-50 border-0 pr-8"
+            className="bg-slate-50 pr-8"
             {...register("confirmPassword")}
             id="passwordConfirm"
             placeholder="!wP3&zM7#kD2$qS"

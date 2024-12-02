@@ -9,21 +9,6 @@ export const PRO_QUOTA = {
   maxEventCategories: 10,
 } as const
 
-export const BASIC_PLAN = {
-  minDeposit: 50,
-  maxDeposit: 5000,
-} as const
-
-export const MASTER_PLAN = {
-  minDeposit: 2000,
-  maxDeposit: 40000,
-} as const
-
-export const SUPER_PLAN = {
-  minDeposit: 5000,
-  maxDeposit: 1000000,
-} as const
-
 export const PRICING_TIERS = [
   {
     title: "Basic",
@@ -32,6 +17,8 @@ export const PRICING_TIERS = [
     buttonText: "Select Plan",
     popular: false,
     inverse: false,
+    minDeposit: 50,
+    maxDeposit: 5000,
     features: [
       "The minimum deposit to get started is $50",
       "The maximum deposit allowed is $5000",
@@ -47,6 +34,8 @@ export const PRICING_TIERS = [
     buttonText: "Select Plan",
     popular: true,
     inverse: true,
+    minDeposit: 2000,
+    maxDeposit: 40000,
     features: [
       "The minimum deposit to get started is $2000",
       "The maximum deposit allowed is $40,000",
@@ -62,6 +51,8 @@ export const PRICING_TIERS = [
     buttonText: "Select Plan",
     popular: false,
     inverse: false,
+    minDeposit: 5000,
+    maxDeposit: 1000000,
     features: [
       "The minimum deposit to get started is $5,000",
       "The maximum deposit allowed is $1,000,000",

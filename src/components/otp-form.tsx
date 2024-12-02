@@ -49,7 +49,7 @@ const OtpForm = () => {
             description: "Your account has been verified. Welcome",
           })
 
-          router.push("/subscribe")
+          router.push("/welcome")
         }
       } catch (error: any) {
         let clerkErr: ClerkAPIError = JSON.parse(JSON.stringify(error, null, 2))

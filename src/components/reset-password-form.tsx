@@ -53,7 +53,7 @@ const ForgotPasswordForm = () => {
       <div className="grid gap-2">
         <Label htmlFor="email">Email</Label>
         <Input
-          className="bg-slate-50 border-0"
+          className="bg-slate-50"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           id="email"

@@ -18,7 +18,7 @@ dependencies:
     specifier: ^2.4.0
     version: 2.4.0
   '@hookform/resolvers':
-    specifier: ^3.9.0
+    specifier: ^3.9.1
     version: 3.9.1(react-hook-form@7.53.1)
   '@neondatabase/serverless':
     specifier: ^0.9.4
@@ -129,7 +129,7 @@ dependencies:
     specifier: ^18
     version: 18.3.1(react@18.3.1)
   react-hook-form:
-    specifier: ^7.53.0
+    specifier: ^7.53.1
     version: 7.53.1(react@18.3.1)
   react-syntax-highlighter:
     specifier: ^15.5.0
