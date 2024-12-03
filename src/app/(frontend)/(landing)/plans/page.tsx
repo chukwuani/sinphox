@@ -4,7 +4,6 @@ import { Heading } from "@/components/heading"
 import { Icons } from "@/components/icons"
 import { MaxWidthWrapper } from "@/components/max-width-wrapper"
 import { Button } from "@/components/ui/button"
-import { client } from "@/lib/client"
 import { motion } from "framer-motion"
 import { useUser } from "@clerk/nextjs"
 import { useMutation } from "@tanstack/react-query"
@@ -16,23 +15,7 @@ const Page = () => {
   const { user } = useUser()
   const router = useRouter()
 
-  const { mutate: createCheckoutSession } = useMutation({
-    mutationFn: async () => {
-      const res = await client.payment.createCheckoutSession.$post()
-      return await res.json()
-    },
-    onSuccess: ({ url }) => {
-      if (url) router.push(url)
-    },
-  })
-
-  const handleGetAccess = () => {
-    if (user) {
-      createCheckoutSession()
-    } else {
-      router.push("/sign-in?intent=upgrade")
-    }
-  }
+  const handleGetAccess = () => {}
 
   return (
     <div className="font-san py-12">
