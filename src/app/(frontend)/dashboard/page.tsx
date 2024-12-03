@@ -3,8 +3,6 @@ import { db } from "@/db"
 import { currentUser } from "@clerk/nextjs/server"
 import { redirect } from "next/navigation"
 import { DashboardPageContent } from "./dashboard-page-content"
-import { createCheckoutSession } from "@/lib/stripe"
-import { PaymentSuccessModal } from "@/components/payment-success-modal"
 
 interface PageProps {
   searchParams: {
@@ -27,29 +25,10 @@ const Page = async ({ searchParams }: PageProps) => {
     return redirect("/welcome")
   }
 
-  const intent = searchParams.intent
-
-  if (intent === "upgrade") {
-    const session = await createCheckoutSession({
-      userEmail: user.email,
-      userId: user.id,
-      amount: 0,
-      depositId: "",
-    })
-
-    if (session.url) redirect(session.url)
-  }
-
-  const success = searchParams.success
-
   return (
-    <>
-      {success ? <PaymentSuccessModal /> : null}
-
-      <DashboardPage title="Dashboard">
-        <DashboardPageContent />
-      </DashboardPage>
-    </>
+    <DashboardPage title="Dashboard">
+      <DashboardPageContent />
+    </DashboardPage>
   )
 }
 
