@@ -33,6 +33,8 @@ const Page = async ({ searchParams }: PageProps) => {
     const session = await createCheckoutSession({
       userEmail: user.email,
       userId: user.id,
+      amount: 0,
+      depositId: "",
     })
 
     if (session.url) redirect(session.url)

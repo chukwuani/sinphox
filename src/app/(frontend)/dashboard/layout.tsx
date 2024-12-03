@@ -10,13 +10,9 @@ import {
   Gem,
   Handshake,
   Home,
-  Key,
   LucideIcon,
   MessageCircleMore,
   Receipt,
-  Settings,
-  UsersRound,
-  X,
 } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
@@ -41,7 +37,6 @@ const SIDEBAR_ITEMS: SidebarCategory[] = [
       { href: "/dashboard/deposit", icon: Banknote, text: "Deposit" },
       { href: "/dashboard/withdraw", icon: Receipt, text: "Withdrawal" },
       { href: "/dashboard/investments", icon: Handshake, text: "Investments" },
-      { href: "/dashboard/referrals", icon: UsersRound, text: "Referrals" },
     ],
   },
   {
@@ -103,7 +98,7 @@ const Sidebar = ({ onClose }: { onClose?: () => void }) => {
         </ul>
       </div>
 
-      <div className="flex flex-col">
+      <div className="flex flex-col z-[100]">
         <UserButton
           showName
           appearance={{

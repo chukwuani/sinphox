@@ -1,7 +1,7 @@
 "use client"
 
 import { useTransition } from "react"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 
 import {
   Select,
@@ -18,14 +18,6 @@ import {
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-
-import axios from "axios"
-import { toast } from "sonner"
-import { useForm, Controller } from "react-hook-form"
-
-import { zodResolver } from "@hookform/resolvers/zod"
-import { z } from "zod"
-import { PRICING_TIERS } from "@/config"
 import {
   Form,
   FormControl,
@@ -34,6 +26,14 @@ import {
   FormLabel,
   FormMessage,
 } from "./ui/form"
+
+import axios from "axios"
+import { toast } from "sonner"
+import { useForm, Controller } from "react-hook-form"
+
+import { zodResolver } from "@hookform/resolvers/zod"
+import { z } from "zod"
+import { PRICING_TIERS } from "@/config"
 import { unknownError } from "@/utils"
 
 const subscribeSchema = z.object({
@@ -43,13 +43,14 @@ const subscribeSchema = z.object({
       message: "Please enter an amount",
     })
     .min(50),
-  refCode: z.string().optional(),
+  refCode: z.string(),
 })
 
 type Inputs = z.infer<typeof subscribeSchema>
 
 const SubscribeForm = () => {
   const router = useRouter()
+  const params = useSearchParams()
 
   const [isLoading, startTransition] = useTransition()
 
@@ -77,13 +78,11 @@ const SubscribeForm = () => {
     defaultValues: {
       plan: "Basic",
       amount: 50,
-      refCode: "",
+      refCode: params.get("ref") ?? "",
     },
   })
 
   const handleSubscription = (data: Inputs) => {
-    console.log(data)
-
     const validationError = validateAmount(data.plan, data.amount)
 
     if (validationError) {
@@ -98,10 +97,11 @@ const SubscribeForm = () => {
       try {
         const res = await axios({
           method: "POST",
-          url: "/api/v1/deposits",
+          url: "/api/v1/deposit",
           data: {
             amount: data.amount,
             planName: data.plan,
+            referralCode: data.refCode,
           },
         })
 

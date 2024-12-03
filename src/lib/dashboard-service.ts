@@ -15,8 +15,16 @@ export const getUserDashboard = async () => {
       externalId: self.id,
     },
     include: {
-      deposits: true,
-      referredUsers: true,
+      deposits: {
+        where: {
+          status: "ACTIVE",
+        },
+      },
+      referredUsers: {
+        include: {
+          referred: true,
+        },
+      },
     },
   })
 

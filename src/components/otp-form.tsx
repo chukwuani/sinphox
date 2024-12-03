@@ -1,6 +1,6 @@
 "use client"
 
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import { useState, useTransition } from "react"
 
 import axios from "axios"
@@ -18,6 +18,8 @@ import { ClerkAPIError } from "@clerk/types"
 
 const OtpForm = () => {
   const router = useRouter()
+  const params = useSearchParams()
+  const ref = params.get("ref")
 
   const { isLoaded, signUp, setActive } = useSignUp()
 
@@ -38,10 +40,9 @@ const OtpForm = () => {
         })
 
         if (completeSignUp.status !== "complete") {
-          /*  investigate the response, to see if there was an error
-             or if the user needs to complete more steps.*/
           console.log(JSON.stringify(completeSignUp, null, 2))
         }
+
         if (completeSignUp.status === "complete") {
           await setActive({ session: completeSignUp.createdSessionId })
 
@@ -49,7 +50,11 @@ const OtpForm = () => {
             description: "Your account has been verified. Welcome",
           })
 
-          router.push("/welcome")
+          if (ref) {
+            router.push(`/welcome?ref=${ref}`)
+          } else {
+            router.push("/welcome")
+          }
         }
       } catch (error: any) {
         let clerkErr: ClerkAPIError = JSON.parse(JSON.stringify(error, null, 2))

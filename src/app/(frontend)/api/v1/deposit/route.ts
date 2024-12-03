@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
     if (!user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 400 })
     }
-    const { amount, planName } = await req.json()
+    const { amount, planName, referralCode } = await req.json()
 
     // Check for existing active deposit
     const activeDeposit = await db.deposit.findFirst({
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
 
     if (activeDeposit) {
       return NextResponse.json(
-        { error: "Active deposit exists" },
+        { error: "User already has an active deposit exists" },
         { status: 400 }
       )
     }
@@ -45,7 +45,10 @@ export async function POST(req: NextRequest) {
     }
 
     if (amount < plan.minDeposit || amount > plan.maxDeposit) {
-      return NextResponse.json({ error: "Invalid amount" }, { status: 400 })
+      return NextResponse.json(
+        { error: "Invalid deposit amount for plan" },
+        { status: 400 }
+      )
     }
 
     const deposit = await db.deposit.create({
@@ -57,15 +60,34 @@ export async function POST(req: NextRequest) {
       },
     })
 
+    if (referralCode) {
+      const referrer = await db.user.findUnique({
+        where: { referralCode },
+      })
+
+      if (referrer && referrer.id !== user.id) {
+        const referralBonus = amount * 0.1 // 10% referral bonus
+        await db.referralRelation.create({
+          data: {
+            referrerId: referrer.id,
+            referredId: user.id,
+            commission: referralBonus,
+          },
+        })
+
+        await db.user.update({
+          where: { id: referrer.id },
+          data: {
+            balance: { increment: referralBonus },
+          },
+        })
+      }
+    }
+
     const stripeSession = await createCheckoutSession({
       userEmail: user.email,
       userId: user.id,
       amount: Math.round(amount * 100),
-      depositId: deposit.id,
-    })
-
-    console.log("Deposit initiated", {
-      userId: user.id,
       depositId: deposit.id,
     })
 
@@ -75,6 +97,10 @@ export async function POST(req: NextRequest) {
     })
   } catch (error) {
     console.log("Deposit failed", { error })
-    return NextResponse.json({ error: "Deposit failed" }, { status: 500 })
+
+    return NextResponse.json(
+      { error: "Failed to process deposit" },
+      { status: 500 }
+    )
   }
 }

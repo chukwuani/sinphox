@@ -1,13 +1,16 @@
 "use client"
 
-import { Card } from "@/components/ui/card"
-import { BarChart } from "lucide-react"
+import { Icons } from "@/components/icons"
+import { Button } from "@/components/ui/button"
+
+import { PRICING_TIERS } from "@/config"
+import { cn } from "@/utils"
 
 export const UpgradePageContent = () => {
   const plan: string = "FREE"
 
   return (
-    <div className="max-w-3xl flex flex-col gap-8">
+    <div className="flex flex-col gap-8">
       <div>
         <h1 className="mt-2 text-xl/8 font-medium tracking-tight text-gray-900">
           {plan === "PRO" ? "Plan: Pro" : "Plan: Free"}
@@ -19,31 +22,74 @@ export const UpgradePageContent = () => {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Card className="border-2 border-brand-700">
-          <div className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <p className="text-sm/6 font-medium">Total Events</p>
-            <BarChart className="size-4 text-muted-foreground" />
-          </div>
+      <div className="mt-5 flex flex-col items-center gap-6 lg:flex-row lg:justify-center">
+        {PRICING_TIERS.map((tier, index) => (
+          <div
+            key={index}
+            className={cn(
+              "w-full rounded-3xl border border-[#F1F1F1] bg-white p-[2.3rem] shadow-[0_7px_14px_#EAEAEA]",
+              tier.inverse === true && "bg-brand-600 text-white"
+            )}
+          >
+            <div className="flex flex-col justify-between">
+              <h3
+                className={cn(
+                  "text-lg font-bold text-black/50 font-san",
+                  tier.inverse === true && "text-white/60"
+                )}
+              >
+                {tier.title}
+              </h3>
+            </div>
 
-          <div>
-            <p className="text-2xl font-bold"></p>
-            <p className="text-xs/5 text-muted-foreground">
-              Events this period
-            </p>
-          </div>
-        </Card>
-        <Card>
-          <div className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <p className="text-sm/6 font-medium">Event Categories</p>
-            <BarChart className="size-4 text-muted-foreground" />
-          </div>
+            <div className="mt-[30px] flex items-baseline gap-1">
+              <span className="text-6xl font-san font-bold leading-none tracking-tighter">
+                {tier.weeklyROI + "%"}
+              </span>
+              <span
+                className={cn(
+                  "text-sm font-bold font-san uppercase tracking-tight text-black/50",
+                  tier.popular && "text-white"
+                )}
+              >
+                weekly
+              </span>
+            </div>
 
-          <div>
-            <p className="text-2xl font-bold"></p>
-            <p className="text-xs/5 text-muted-foreground">Active categories</p>
+            <Button
+              variant={"outline"}
+              className={cn(
+                "mt-[30px] w-full rounded-full font-san text-base",
+                tier.inverse === true && "border-white bg-white text-black"
+              )}
+            >
+              {tier.buttonText}
+            </Button>
+
+            <ul className="mt-8 grid grid-cols-1 gap-4 text-sm/6">
+              {tier.features.map((feature, index) => (
+                <li
+                  key={index}
+                  className="flex items-center gap-4 text-sm/6 font-san"
+                >
+                  <div className="min-w-5">
+                    {tier.popular ? (
+                      <Icons.check fill="white" size={20} className="size-5" />
+                    ) : (
+                      <Icons.check
+                        fill="#3659B1"
+                        size={20}
+                        className="size-5"
+                      />
+                    )}
+                  </div>
+
+                  <p>{feature}</p>
+                </li>
+              ))}
+            </ul>
           </div>
-        </Card>
+        ))}
       </div>
 
       <p className="text-sm text-gray-500">

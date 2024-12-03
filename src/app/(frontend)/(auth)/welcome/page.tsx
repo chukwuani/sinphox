@@ -1,43 +1,45 @@
 "use client"
 
 // synchronize auth status to database
+import { useRouter, useSearchParams } from "next/navigation"
+import { useEffect } from "react"
 
 import { Heading } from "@/components/heading"
 import { LoadingSpinner } from "@/components/loading-spinner"
-import { client } from "@/lib/client"
+
+import { getUserStatus } from "@/lib/user-service"
+
 import { useQuery } from "@tanstack/react-query"
-import axios from "axios"
 import { LucideProps } from "lucide-react"
-import { useRouter } from "next/navigation"
-import { useEffect } from "react"
 
 const Page = () => {
   const router = useRouter()
+  const params = useSearchParams()
+  const ref = params.get("ref")
 
   const { data, error } = useQuery({
     queryFn: async () => {
-      const res = await axios({
-        method: "GET",
-        url: "/api/v1/user",
-      })
+      const res = await getUserStatus()
 
       return res
     },
-    queryKey: ["get-database-user-status"],
+    queryKey: ["get-user-status"],
     refetchInterval: (query) => {
       return query.state.data?.userExists ? false : 1000
     },
   })
 
-  console.log(data, error)
-
   useEffect(() => {
     if (data?.userExists) {
       router.push("/dashboard")
     } else {
-      router.push("/subscribe")
+      if (ref) {
+        router.push(`/subscribe?ref=${ref}`)
+      } else {
+        router.push("/subscribe")
+      }
     }
-  }, [data, router])
+  }, [data, ref, router])
 
   return (
     <div className="flex w-full flex-1 items-center justify-center px-4">

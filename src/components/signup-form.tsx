@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useTransition } from "react"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 
 import { Button } from "@/components/ui/button"
 import ViewPassword from "@/components/view-password"
@@ -50,6 +50,8 @@ type Inputs = z.infer<typeof signupSchema>
 
 const SignupForm = () => {
   const router = useRouter()
+  const params = useSearchParams()
+  const ref = params.get("ref")
 
   const { isLoaded, signUp } = useSignUp()
 
@@ -96,7 +98,11 @@ const SignupForm = () => {
             "Check your email. We sent you a 6-digit verification code.",
         })
 
-        router.push(`/signup/verify-email?email=${data.email}`)
+        if (ref) {
+          router.push(`/signup/verify-email?email=${data.email}&ref=${ref}`)
+        } else {
+          router.push(`/signup/verify-email?email=${data.email}`)
+        }
       } catch (error: any) {
         let clerkErr: ClerkAPIError = JSON.parse(JSON.stringify(error, null, 2))
           .errors[0]

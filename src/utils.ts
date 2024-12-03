@@ -10,4 +10,15 @@ export const parseColor = (color: string) => {
   return parseInt(hex, 16)
 }
 
+export const dateFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "long",
+  day: "numeric",
+  year: "numeric",
+})
+
+export const currencyFormatter = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+})
+
 export const unknownError = "An unknown error occurred. Please try again later."

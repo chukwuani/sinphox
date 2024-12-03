@@ -21,7 +21,7 @@ const Page = async () => {
 
   return (
     <DashboardPage title="Support">
-      <AccountSettings discordId={user.discordId ?? ""} />
+      <AccountSettings discordId={""} />
     </DashboardPage>
   )
 }
