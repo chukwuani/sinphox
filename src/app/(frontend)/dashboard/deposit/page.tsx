@@ -2,9 +2,13 @@ import { DashboardPage } from "@/components/dashboard-page"
 import { db } from "@/db"
 import { currentUser } from "@clerk/nextjs/server"
 import { redirect } from "next/navigation"
-import { DataTable } from "./data-table"
-import { columns } from "./columns"
+import { DataTable } from "./_components/data-table"
+import { columns } from "./_components/columns"
 import { getUserDeposit } from "@/lib/deposit-service"
+import DepositCard from "./_components/deposit-card"
+import { DepositPageContent } from "./deposit-page-content"
+import { ShinyButton } from "@/components/ui/button"
+import { PlusIcon } from "lucide-react"
 
 const Page = async () => {
   const auth = await currentUser()
@@ -21,11 +25,17 @@ const Page = async () => {
     return redirect("/welcome")
   }
 
-  const data = await getUserDeposit(user.id)
-
   return (
-    <DashboardPage title="Deposit">
-      <DataTable columns={columns} data={data} />
+    <DashboardPage
+      title="Deposit"
+      cta={
+        <ShinyButton className="w-full sm:w-fit">
+          <PlusIcon className="size-4 mr-2" />
+          Top-up balance
+        </ShinyButton>
+      }
+    >
+      <DepositPageContent />
     </DashboardPage>
   )
 }

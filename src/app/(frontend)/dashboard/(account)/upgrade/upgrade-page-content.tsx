@@ -6,24 +6,23 @@ import { Button } from "@/components/ui/button"
 import { PRICING_TIERS } from "@/config"
 import { cn } from "@/utils"
 
-export const UpgradePageContent = () => {
-  const plan: string = "FREE"
-
+export const UpgradePageContent = ({ plan }: { plan: string }) => {
   return (
     <div className="flex flex-col gap-8">
       <div>
         <h1 className="mt-2 text-xl/8 font-medium tracking-tight text-gray-900">
-          {plan === "PRO" ? "Plan: Pro" : "Plan: Free"}
+          Current Plan: {plan}
         </h1>
         <p className="text-sm/6 text-gray-600 max-w-prose">
-          {plan === "PRO"
-            ? "Thank you for supporting PingPanda. Find your increased usage limits below."
-            : "Get access to more events, categories and premium support."}
+          Thank you for investing with Widdie. Find your new desired investment
+          plan below.
         </p>
       </div>
 
       <div className="mt-5 flex flex-col items-center gap-6 lg:flex-row lg:justify-center">
-        {PRICING_TIERS.map((tier, index) => (
+        {PRICING_TIERS.filter(
+          (item) => item.title.toLowerCase() !== plan.toLowerCase()
+        ).map((tier, index) => (
           <div
             key={index}
             className={cn(
@@ -91,16 +90,6 @@ export const UpgradePageContent = () => {
           </div>
         ))}
       </div>
-
-      <p className="text-sm text-gray-500">
-        Usage will reset{" "}
-        {plan !== "PRO" ? (
-          <span className="inline cursor-pointer underline text-brand-600">
-            {" "}
-            or upgrade now to increase your limit &rarr;
-          </span>
-        ) : null}
-      </p>
     </div>
   )
 }

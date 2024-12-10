@@ -13,6 +13,16 @@ const Page = async () => {
 
   const user = await db.user.findUnique({
     where: { externalId: auth.id },
+    select: {
+      deposits: {
+        where: {
+          status: "ACTIVE",
+        },
+        select: {
+          plan: true,
+        },
+      },
+    },
   })
 
   if (!user) {
@@ -21,7 +31,7 @@ const Page = async () => {
 
   return (
     <DashboardPage title="Change Plan">
-      <UpgradePageContent />
+      <UpgradePageContent plan={user.deposits[0].plan.name} />
     </DashboardPage>
   )
 }

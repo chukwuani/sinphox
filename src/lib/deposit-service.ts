@@ -3,7 +3,7 @@
 import { db } from "@/db"
 import { currentUser } from "@clerk/nextjs/server"
 
-export const getUserDeposit = async (userId: string) => {
+export const getUserDeposit = async () => {
   const self = await currentUser()
 
   if (!self) {
@@ -12,7 +12,9 @@ export const getUserDeposit = async (userId: string) => {
 
   const userDeposits = await db.deposit.findMany({
     where: {
-      userId,
+      user: {
+        externalId: self.id,
+      },
     },
   })
 

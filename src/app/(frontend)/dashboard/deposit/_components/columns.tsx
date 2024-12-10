@@ -7,12 +7,13 @@ import { DataTableColumnHeader } from "@/components/data-table-column-header"
 import { currencyFormatter, dateFormatter } from "@/utils"
 
 import { CheckCircle, Circle, CircleOff, HelpCircle, Timer } from "lucide-react"
+import { Icons } from "@/components/icons"
 
 export const statuses = [
   {
     value: "ACTIVE",
     label: "Active",
-    icon: Circle,
+    icon: Icons.check,
   },
   {
     value: "PENDING",
@@ -37,9 +38,14 @@ export const columns: ColumnDef<Deposit>[] = [
     header: ({ column }) => (
       <DataTableColumnHeader column={column} title="Task" />
     ),
-    cell: ({ row }) => (
-      <div className="w-[80px] truncate">{row.getValue("id")}</div>
-    ),
+    cell: ({ row }) => {
+      const id: string = row.getValue("id")
+      return (
+        <div className="max-w-[500px] truncate font-medium text-sm uppercase">
+          {"TXN-ID-" + id.slice(-4)}
+        </div>
+      )
+    },
     enableSorting: false,
     enableHiding: false,
   },
@@ -61,12 +67,14 @@ export const columns: ColumnDef<Deposit>[] = [
   {
     accessorKey: "payment",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Payment" />
+      <DataTableColumnHeader column={column} title="Payment Method" />
     ),
     cell: ({ row }) => {
       return (
         <div className="flex space-x-2">
-          <span className="max-w-[500px] truncate font-medium">Card</span>
+          <span className="max-w-[500px] text-sm truncate font-medium">
+            Card
+          </span>
         </div>
       )
     },
@@ -99,15 +107,15 @@ export const columns: ColumnDef<Deposit>[] = [
     },
   },
   {
-    accessorKey: "date",
+    accessorKey: "createdAt",
     header: ({ column }) => (
       <DataTableColumnHeader column={column} title="Date" />
     ),
     cell: ({ row }) => {
       return (
         <div className="flex space-x-2">
-          <span className="max-w-[500px] truncate font-medium">
-            {dateFormatter.format(row.getValue("date"))}
+          <span className="max-w-[500px] text-sm truncate font-medium">
+            {dateFormatter.format(row.getValue("createdAt"))}
           </span>
         </div>
       )

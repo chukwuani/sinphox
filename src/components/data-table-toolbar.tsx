@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input"
 import { DataTableViewOptions } from "@/components/data-table-view-options"
 import { DataTableFacetedFilter } from "@/components/data-table-faceted-filter"
 
-import { statuses } from "@/app/(frontend)/dashboard/deposit/columns"
+import { statuses } from "@/app/(frontend)/dashboard/deposit/_components/columns"
 
 interface DataTableToolbarProps<TData> {
   table: Table<TData>
@@ -28,7 +28,7 @@ export function DataTableToolbar<TData>({
           onChange={(event) =>
             table.getColumn("title")?.setFilterValue(event.target.value)
           }
-          className="h-8 w-[150px] lg:w-[250px]"
+          className="h-8 text-sm w-[150px] lg:w-[250px]"
         />
         {table.getColumn("status") && (
           <DataTableFacetedFilter
