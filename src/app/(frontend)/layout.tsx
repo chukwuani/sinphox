@@ -16,9 +16,9 @@ const eb_garamond = EB_Garamond({
 })
 
 export const metadata: Metadata = {
-  title: "Widdie",
+  title: "Sinphox",
   description: "Created using jStack",
-  icons: ["/logo.png"],
+  icons: ["/Sinphox-Logo-Small.png"],
 }
 
 export default function RootLayout({

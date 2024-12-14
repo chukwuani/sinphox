@@ -25,11 +25,16 @@ export const Navbar = async () => {
       <header className="sticky top-0 flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-2 font-normal font-san">
           <div className="flex h-8 w-8 items-center justify-center rounded-full">
-            <span className="sr-only">Widdie</span>
-            <Image src="/logo.png" width={50} height={50} alt="" />
+            <span className="sr-only">Sinphox</span>
+            <Image
+              src="/Sinphox-Logo-Small.png"
+              width={60}
+              height={60}
+              alt=""
+            />
           </div>
           <span className="text-[28px] font-medium tracking-[-1.6px]">
-            Widdie
+            Sinphox
           </span>
         </Link>
 
@@ -63,13 +68,13 @@ export const Navbar = async () => {
           ) : (
             <>
               <Link
-                href="/login"
+                href="/contact"
                 className={cn(
                   buttonVariants({ variant: "outline" }),
                   "inline-flex text-lg font-normal rounded-full"
                 )}
               >
-                Log in
+                Contact Sales
               </Link>
 
               <div className="w-auto max-w-80">

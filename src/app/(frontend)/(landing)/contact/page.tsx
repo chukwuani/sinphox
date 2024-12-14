@@ -34,10 +34,19 @@ export default function Component() {
             <div className="space-y-1">
               <h3 className="text-xl">Support</h3>
               <a
-                href="mailto:support@widdie.com"
+                href="mailto:support@sinphox.cloud"
                 className="text-muted-foreground"
               >
-                support@widdie.com
+                support@sinphox.cloud
+              </a>
+            </div>
+            <div className="space-y-1">
+              <h3 className="text-xl">Sales</h3>
+              <a
+                href="mailto:sales@sinphox.cloud"
+                className="text-muted-foreground"
+              >
+                sales@sinphox.cloud
               </a>
             </div>
           </div>

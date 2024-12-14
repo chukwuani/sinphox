@@ -14,7 +14,7 @@ export const UpgradePageContent = ({ plan }: { plan: string }) => {
           Current Plan: {plan}
         </h1>
         <p className="text-sm/6 text-gray-600 max-w-prose">
-          Thank you for investing with Widdie. Find your new desired investment
+          Thank you for investing with Sinphox. Find your new desired investment
           plan below.
         </p>
       </div>

@@ -20,7 +20,7 @@ export default function SignupPage() {
     <section className="h-screen flex items-center justify-center px-6">
       <Card className="mx-auto max-w-md z-10 bg-white border border-border rounded-3xl shadow-none">
         <CardHeader>
-          <CardTitle className="text-xl">Sign up to widdie</CardTitle>
+          <CardTitle className="text-xl">Sign up to Sinphox</CardTitle>
           <CardDescription>
             Enter your information to create an account
           </CardDescription>
@@ -32,7 +32,7 @@ export default function SignupPage() {
           </div>
 
           <p className="mt-4 text-center max-w-[260px] mx-auto items-center text-xs text-muted-foreground">
-            By creating an account you agree to the Widdie{" "}
+            By creating an account you agree to the Sinphox{" "}
             <Link href="/terms" className="underline">
               Terms of Service
             </Link>{" "}

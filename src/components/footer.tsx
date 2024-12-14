@@ -31,11 +31,16 @@ export default function Footer() {
               className="flex items-center gap-2 font-normal font-san"
             >
               <div className="flex h-8 w-8 items-center justify-center rounded-full">
-                <span className="sr-only">Widdie</span>
-                <Image src="/logo.png" width={50} height={50} alt="" />
+                <span className="sr-only">Sinphox</span>
+                <Image
+                  src="/Sinphox-Logo-Small.png"
+                  width={50}
+                  height={50}
+                  alt=""
+                />
               </div>
               <span className="text-[28px] font-medium tracking-[-1.6px]">
-                Widdie
+                Sinphox
               </span>
             </Link>
           </section>

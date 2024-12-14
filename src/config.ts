@@ -20,7 +20,7 @@ export const PRICING_TIERS = [
     minDeposit: 50,
     maxDeposit: 5000,
     features: [
-      "The minimum deposit to get started is $50",
+      "The minimum deposit to Products is $50",
       "The maximum deposit allowed is $5000",
       "Enjoy 10% weekly ROI",
       "Earn a 10% referral commission",
@@ -67,40 +67,40 @@ export type SiteConfig = typeof siteConfig
 export type MainNav = typeof siteConfig.mainNav
 
 const links = {
-  x: "https://twitter.com/widdie",
-  instagram: "https://instagram.com/widdie",
-  facebook: "https://facebook.com/widdie",
+  x: "https://twitter.com/Sinphox",
+  instagram: "https://instagram.com/Sinphox",
+  facebook: "https://facebook.com/Sinphox",
 }
 
 export const siteConfig = {
-  title: "Widdie",
+  title: "Sinphox",
   description:
     "Afia 99.3FM, Enugu. Your Number One Voice Of Enterprise! Discover the latest music tracks, explore captivating podcasts, or tune in to radio shows.",
-  url: "https://widdie.com",
-  ogImage: "https://widdie.com/opengraph-image.jpg",
+  url: "https://Sinphox.com",
+  ogImage: "https://Sinphox.com/opengraph-image.jpg",
   links,
   mainNav: [
     {
-      title: "Home",
-      href: "/",
-      external: false,
-      disabled: false,
-    },
-    {
-      title: "About",
+      title: "Products",
       href: "/about",
       external: false,
       disabled: false,
     },
     {
-      title: "Plans",
-      href: "/plans",
+      title: "Pricing",
+      href: "/pricing",
       external: false,
       disabled: false,
     },
     {
       title: "Contact",
       href: "/contact",
+      external: false,
+      disabled: false,
+    },
+    {
+      title: "Company",
+      href: "/company",
       external: false,
       disabled: false,
     },
@@ -115,13 +115,13 @@ export const siteConfig = {
           external: false,
         },
         {
-          title: "Plans",
-          href: "/plans",
+          title: "Pricing",
+          href: "/pricing",
           external: false,
         },
         {
-          title: "Get started",
-          href: "/signup",
+          title: "Products",
+          href: "/products",
           external: false,
         },
       ],
@@ -130,8 +130,8 @@ export const siteConfig = {
       title: "Help",
       items: [
         {
-          title: "About us",
-          href: "/about",
+          title: "Company",
+          href: "/company",
           external: false,
         },
         {
@@ -150,12 +150,12 @@ export const siteConfig = {
       title: "Contact",
       items: [
         {
-          title: "support@widdie.com",
-          href: "mailto:info@widdie.com",
+          title: "support@sinphox.cloud",
+          href: "mailto:support@sinphox.cloud",
           external: false,
         },
         {
-          title: "Contact Team",
+          title: "Contact Sales",
           href: "/contact",
           external: true,
         },

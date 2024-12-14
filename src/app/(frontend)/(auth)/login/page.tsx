@@ -20,7 +20,7 @@ export default function LoginPage() {
     <section className="h-screen flex items-center justify-center px-6">
       <Card className="mx-auto max-w-sm z-10 bg-white border border-border rounded-3xl shadow-none">
         <CardHeader>
-          <CardTitle className="text-2xl">Login to widdie</CardTitle>
+          <CardTitle className="text-2xl">Login to Sinphox</CardTitle>
           <CardDescription>
             Welcome back! Please login to your account to continue
           </CardDescription>

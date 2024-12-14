@@ -25,7 +25,7 @@ const Page = () => {
             Choose Your Investment Journey
           </Heading>
           <p className="mt-6 text-lg sm:text-[1.25rem] !leading-7 font-san font-light text-gray-600 max-w-prose text-center text-pretty">
-            Widdie offers flexible pricing plans that streamline your finances
+            Sinphox offers flexible pricing plans that streamline your finances
             and maximize profit, so you can focus on growing your finance.
           </p>
         </div>

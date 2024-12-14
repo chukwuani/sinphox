@@ -49,11 +49,16 @@ export function MobileNav({ user }: { user: User | null }) {
                     className="flex items-center gap-2 font-normal font-san"
                   >
                     <div className="flex h-8 w-8 items-center justify-center rounded-full">
-                      <span className="sr-only">Widdie</span>
-                      <Image src="/logo.png" width={50} height={50} alt="" />
+                      <span className="sr-only">Sinphox</span>
+                      <Image
+                        src="/Sinphox-Logo-Small.png"
+                        width={50}
+                        height={50}
+                        alt=""
+                      />
                     </div>
                     <span className="text-[28px] font-medium tracking-[-1.6px]">
-                      Widdie
+                      Sinphox
                     </span>
                   </Link>
 
@@ -98,13 +103,13 @@ export function MobileNav({ user }: { user: User | null }) {
                 ) : (
                   <div className="flex flex-wrap items-center gap-4 w-full">
                     <Link
-                      href="/login"
+                      href="/contact"
                       className={cn(
                         buttonVariants({ variant: "outline" }),
                         "inline-flex text-sm font-normal rounded-full w-fit"
                       )}
                     >
-                      Log in
+                      Contact Sales
                     </Link>
 
                     <div className="w-full">

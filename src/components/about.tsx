@@ -9,19 +9,16 @@ const About = () => {
           className="text-5xl leading-[52px] font-san tracking-[-3.6px]  font-normal mt-3 mb-auto animate-fade-up max-w-[500px]"
           style={{ animationDelay: "0.20s", animationFillMode: "both" }}
         >
-          Building trust through dedication
+          AMD Instinct™ MI300X Accelerators
         </h1>
 
         <p
           className="text-lg sm:text-[1.25rem] sm:!leading-8 font-san font-light text-primary/80 animate-fade-up"
           style={{ animationDelay: "0.30s", animationFillMode: "both" }}
         >
-          Grow your wealth effortlessly with Widdie, a cutting-edge investment
-          platform that specializes in investment, trading, and digital assets.
-          With years of experience and a profound understanding of global
-          markets, our expert team is committed to providing clients with the
-          highest level of advice and support, making it easy to take control of
-          your financial future
+          Experience powerful and efficient AI and HPC deployments with
+          best-in-class memory capacity and bandwidth, and inference-optimized
+          acceleration.
         </p>
 
         <div
@@ -33,7 +30,7 @@ const About = () => {
               variant="outline"
               className="relative rounded-full z-10 h-14 text-base"
             >
-              Learn more
+              Reserve now
             </Button>
           </div>
         </div>
@@ -49,7 +46,7 @@ const About = () => {
           height={900}
           width={900}
           quality={100}
-          src="/pat.webp"
+          src="/reserve-server.jpg"
         />
       </div>
     </section>

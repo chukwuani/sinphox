@@ -91,7 +91,7 @@ export default function SubscriptionPage() {
           </form> */}
 
           <p className="mt-4 text-center max-w-[260px] mx-auto items-center text-xs text-muted-foreground">
-            By creating an account you agree to the Widdie{" "}
+            By creating an account you agree to the Sinphox{" "}
             <Link href="/terms" className="underline">
               Terms of Service
             </Link>{" "}

@@ -8,7 +8,7 @@ export default function Component() {
       {/* Header Section */}
       <div className="mx-auto max-w-2xl sm:text-center mb-16">
         <Heading className="text-center text-5xl leading-[52px] sm:text-[4.5rem] sm:leading-[4.5rem] font-san tracking-[-3.6px] font-normal">
-          Widdie is for business builders
+          Sinphox is for business builders
         </Heading>
         <p className="mt-6 text-lg sm:text-[1.25rem] !leading-7 font-san font-light text-gray-600 max-w-prose text-center text-pretty">
           Operating since 2012, Elitemax, Real Estate, Agro-real Estate And
