@@ -41,14 +41,14 @@ export default function LoginPage() {
       </Card>
 
       <img
-        src={"/cog.png"}
-        alt="Star Image"
+        src={"/abstract-1.png"}
+        alt="Abstract Image"
         width={360}
         className="absolute left-[0px] -top-[137px]"
       />
       <img
-        src={"/cylinder.png"}
-        alt="Spring Image"
+        src={"/abstract-2.png"}
+        alt="Abstract Image"
         width={360}
         className="absolute right-[0px] -bottom-[137px]"
       />

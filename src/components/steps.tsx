@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { Icons } from "./icons"
 import { CloudCog } from "lucide-react"
+import Link from "next/link"
 
 export default function Steps() {
   const features = [
@@ -8,21 +9,21 @@ export default function Steps() {
       id: "01",
       title: "Virtual machines",
       description:
-        "DigitalOcean Droplets are simple, scalable virtual machines for all your web hosting and VPS hosting needs.",
+        "Sinphox VMs are simple, scalable virtual machines for all your web hosting and VPS hosting needs.",
       icon: CloudCog,
     },
     {
       id: "02",
       title: "Bare metal",
       description:
-        "App Platform is our fully-managed PaaS solution to get your app to market fast that's super simple to set up and cost-effective.",
+        "Fully-managed dedicated server to get your app to market fast that's super simple to set up and cost-effective.",
       icon: Icons.bareMetal,
     },
     {
       id: "03",
       title: "Kubernetes",
       description:
-        "DigitalOcean Kubernetes is a managed solution that is easy to scale and includes a 99.95% SLA and free control plane.",
+        "Kubernetes is a managed solution that is easy to scale and includes a 99.95% SLA and free control plane.",
       icon: Icons.kubernetes,
     },
     {
@@ -43,7 +44,7 @@ export default function Steps() {
       id: "06",
       title: "Storage",
       description:
-        "DigitalOcean Spaces object storage and Volumes block storage are business-ready storage solutions.",
+        "Object storage and Volumes block storage are business-ready storage solutions.",
       icon: Icons.storage,
     },
   ]
@@ -65,6 +66,13 @@ export default function Steps() {
               <p className="text-lg text-primary/60 font-normal">
                 {feature.description}
               </p>
+
+              <Link
+                href="/pricing"
+                className="underline text-lg text-muted-foreground"
+              >
+                Learn more
+              </Link>
             </section>
           </li>
         ))}

@@ -9,16 +9,17 @@ const About = () => {
           className="text-5xl leading-[52px] font-san tracking-[-3.6px]  font-normal mt-3 mb-auto animate-fade-up max-w-[500px]"
           style={{ animationDelay: "0.20s", animationFillMode: "both" }}
         >
-          AMD Instinct™ MI300X Accelerators
+          Free Virtual Machine for Your Hosting Needs!
         </h1>
 
         <p
           className="text-lg sm:text-[1.25rem] sm:!leading-8 font-san font-light text-primary/80 animate-fade-up"
           style={{ animationDelay: "0.30s", animationFillMode: "both" }}
         >
-          Experience powerful and efficient AI and HPC deployments with
-          best-in-class memory capacity and bandwidth, and inference-optimized
-          acceleration.
+          Looking for a cost-effective way to host your website or manage a
+          small database? We’ve got you covered! Our free virtual machine is
+          perfect for startups, developers, and small businesses ready to bring
+          their projects to life.
         </p>
 
         <div

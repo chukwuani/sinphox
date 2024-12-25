@@ -114,7 +114,7 @@ export function MobileNav({ user }: { user: User | null }) {
 
                     <div className="w-full">
                       <ShinyButton
-                        href="/signup"
+                        href="/login"
                         className="relative rounded-full z-10 h-11 w-fit text-sm shadow-lg transition-shadow duration-300 hover:shadow-xl"
                       >
                         Get Started

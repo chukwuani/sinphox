@@ -11,8 +11,8 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        heading: ["var(--font-heading)", ...fontFamily.sans],
-        san: ["var(--font-sans)", ...fontFamily.sans],
+        heading: ["var(--font-heading)"],
+        san: ["var(--font-sans)"],
         geist: ["var(--font-geist-sans)"],
       },
       colors: {

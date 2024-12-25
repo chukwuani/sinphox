@@ -19,8 +19,8 @@ export const CallToAction = () => {
       <div className="container bg-brand-50 rounded-[2rem] py-16 px-6">
         <div className="mx-auto max-w-[600px] relative">
           <h2 className="text-primary text-center text-3xl font-normal tracking-tighter font-san">
-            Reserve NVIDIA H100 at Vultr today. Clusters available for immediate
-            deployment for large-scale AI and Machine Learning workloads.
+            Ready for your High-Performance Cloud Hosting Journey? Start Saving
+            on Cloud Costs Today
           </h2>
 
           <motion.img
@@ -42,10 +42,10 @@ export const CallToAction = () => {
         <div className="mt-10 flex justify-center items-center gap-4">
           <div className="w-auto max-w-80">
             <ShinyButton
-              href="/signup"
+              href="/contact"
               className="relative rounded-full z-10 h-14 w-full text-base shadow-lg transition-shadow duration-300 hover:shadow-xl"
             >
-              Reserve now
+              Contact Sales
             </ShinyButton>
           </div>
         </div>

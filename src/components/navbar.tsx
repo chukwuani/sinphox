@@ -79,7 +79,7 @@ export const Navbar = async () => {
 
               <div className="w-auto max-w-80">
                 <ShinyButton
-                  href="/signup"
+                  href="/login"
                   className="relative rounded-full z-10 h-11 w-full text-base shadow-lg transition-shadow duration-300 hover:shadow-xl"
                 >
                   Get Started
