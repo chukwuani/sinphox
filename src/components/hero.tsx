@@ -17,7 +17,7 @@ const Hero = () => {
           </h1>
 
           <p
-            className="text-lg sm:text-[1.25rem] sm:!leading-7 font-san font-light text-primary/80 animate-fade-up"
+            className="text-lg sm:text-[1.25rem] sm:!leading-7 font-san font-normal text-gray-600 animate-fade-up"
             style={{ animationDelay: "0.30s", animationFillMode: "both" }}
           >
             Get enterprise-grade cloud infrastructure without breaking the

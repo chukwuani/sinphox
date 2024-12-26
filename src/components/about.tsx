@@ -9,17 +9,16 @@ const About = () => {
           className="text-5xl leading-[52px] font-san tracking-[-3.6px]  font-normal mt-3 mb-auto animate-fade-up max-w-[500px]"
           style={{ animationDelay: "0.20s", animationFillMode: "both" }}
         >
-          Free Virtual Machine for Your Hosting Needs!
+          Get Free Web Hosting Now!
         </h1>
 
         <p
-          className="text-lg sm:text-[1.25rem] sm:!leading-8 font-san font-light text-primary/80 animate-fade-up"
+          className="text-lg sm:text-[1.25rem] sm:!leading-8 font-san font-normal text-gray-600 animate-fade-up"
           style={{ animationDelay: "0.30s", animationFillMode: "both" }}
         >
-          Looking for a cost-effective way to host your website or manage a
-          small database? We’ve got you covered! Our free virtual machine is
-          perfect for startups, developers, and small businesses ready to bring
-          their projects to life.
+          Looking for a cost-effective way to host your website? We've got you
+          covered! Our free virtual machine is perfect for startups, developers,
+          and small businesses ready to bring their projects to life.
         </p>
 
         <div
@@ -27,10 +26,7 @@ const About = () => {
           style={{ animationDelay: "0.40s", animationFillMode: "both" }}
         >
           <div className="w-auto max-w-80">
-            <Button
-              variant="outline"
-              className="relative rounded-full z-10 h-14 text-base"
-            >
+            <Button className="relative rounded-full z-10 h-14 text-base">
               Reserve now
             </Button>
           </div>
@@ -47,7 +43,7 @@ const About = () => {
           height={900}
           width={900}
           quality={100}
-          src="/reserve-server.jpg"
+          src="/about-img.jpg"
         />
       </div>
     </section>

@@ -1,4 +1,3 @@
-import Image from "next/image"
 import { Icons } from "./icons"
 import { ShieldCheck } from "lucide-react"
 
@@ -15,7 +14,7 @@ export default function WhyChooseUs() {
       id: "02",
       title: "Reliability",
       description:
-        "Trust is the foundation of our services. Experience unparalleled uptime and top-notch security for your online assets.",
+        "Trust is the foundation of our services. Experience 99.9% uptime and top-notch security for your online assets.",
       icon: ShieldCheck,
     },
     {
@@ -41,7 +40,7 @@ export default function WhyChooseUs() {
             <section className="flex flex-col gap-5 font-san max-w-[500px]">
               <h3 className="text-2xl font-normal">{feature.title}</h3>
 
-              <p className="text-lg text-primary/60 font-normal">
+              <p className="text-lg text-gray-600 font-normal">
                 {feature.description}
               </p>
             </section>

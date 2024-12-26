@@ -36,11 +36,9 @@ export default function RootLayout({
           GeistSans.variable
         )}
       >
-        <body className="min-h-[calc(100vh-1px)] flex flex-col font-san bg-background text-primary antialiased">
-          <main className="relative flex-1 flex flex-col overflow-hidden">
-            <Providers>{children}</Providers>
-            <Toaster richColors />
-          </main>
+        <body className="min-h-[calc(100vh-1px)] flex flex-col font-san bg-background text-primary antialiased relative flex-1 overflow-x-hidden">
+          <Providers>{children}</Providers>
+          <Toaster richColors />
         </body>
       </html>
     </ClerkProvider>

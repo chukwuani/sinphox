@@ -10,12 +10,9 @@ export default function Component() {
         <Heading className="text-center text-5xl leading-[52px] sm:text-[4.5rem] sm:leading-[4.5rem] font-san tracking-[-3.6px] font-normal">
           Sinphox is for business builders
         </Heading>
-        <p className="mt-6 text-lg sm:text-[1.25rem] !leading-7 font-san font-light text-gray-600 max-w-prose text-center text-pretty">
+        <p className="mt-6 text-lg sm:text-[1.25rem] !leading-7 font-san font-light text-gray-600 text-center text-pretty">
           We believe that cutting-edge cloud technology should be accessible to
-          everyone—startups, small businesses, and enterprises alike. Founded
-          with the mission to deliver reliable, affordable, and secure cloud
-          hosting solutions, we are committed to empowering our customers with
-          the tools they need to scale and succeed in today's digital landscape.
+          everyone—startups, small businesses, and enterprises alike.
         </p>
       </div>
 
@@ -43,13 +40,21 @@ export default function Component() {
             className="text-lg sm:text-[1.25rem] sm:!leading-8 font-san font-light text-primary/80 animate-fade-up"
             style={{ animationDelay: "0.30s", animationFillMode: "both" }}
           >
-            Our mission is to democratize cloud hosting by offering
-            high-quality, cost-effective solutions that don’t compromise on
-            performance or security. We aim to foster innovation by eliminating
-            financial and technical barriers, enabling businesses of all sizes
-            to access the power of the cloud. Through continuous innovation and
-            exceptional customer service, we strive to create a seamless hosting
-            experience tailored to your unique needs.
+            Founded with the mission to deliver reliable, affordable, and secure
+            cloud hosting solutions, we are committed to empowering our
+            customers with the tools they need to scale and succeed in today's
+            digital landscape by offering high-quality, cost-effective solutions
+            that don't compromise on performance or security.
+          </p>
+          <p
+            className="text-lg sm:text-[1.25rem] sm:!leading-8 font-san font-light text-primary/80 animate-fade-up"
+            style={{ animationDelay: "0.30s", animationFillMode: "both" }}
+          >
+            We aim to foster innovation by eliminating financial and technical
+            barriers, enabling businesses of all sizes to access the power of
+            the cloud. Through continuous innovation and exceptional customer
+            service, we strive to create a seamless hosting experience tailored
+            to your unique needs.
           </p>
         </div>
       </div>

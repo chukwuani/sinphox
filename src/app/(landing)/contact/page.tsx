@@ -1,10 +1,11 @@
 "use client"
 
+import Link from "next/link"
+import { useState } from "react"
+
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import Link from "next/link"
-import { useState } from "react"
 
 export default function Component() {
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -30,27 +31,23 @@ export default function Component() {
               to you as soon as possible.
             </p>
           </div>
+
           <div className="space-y-6">
             <div className="space-y-1">
               <h3 className="text-xl">Support</h3>
-              <a
-                href="mailto:support@sinphox.cloud"
-                className="text-muted-foreground"
-              >
+              <a href="mailto:support@sinphox.cloud" className="text-gray-600">
                 support@sinphox.cloud
               </a>
             </div>
             <div className="space-y-1">
               <h3 className="text-xl">Sales</h3>
-              <a
-                href="mailto:sales@sinphox.cloud"
-                className="text-muted-foreground"
-              >
+              <a href="mailto:sales@sinphox.cloud" className="text-gray-600">
                 sales@sinphox.cloud
               </a>
             </div>
           </div>
         </div>
+
         <div className="bg-white border border-border rounded-3xl p-8">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
@@ -88,7 +85,7 @@ export default function Component() {
             >
               {isSubmitting ? "Submitting..." : "Submit"}
             </Button>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-gray-600">
               By pressing submit you agree to the Ripple{" "}
               <Link href="/terms" className="underline">
                 Terms of Service

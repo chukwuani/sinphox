@@ -5,29 +5,18 @@ import { Icons } from "@/components/icons"
 import { MaxWidthWrapper } from "@/components/max-width-wrapper"
 import { Button } from "@/components/ui/button"
 
-import { useUser } from "@clerk/nextjs"
-import { useRouter } from "next/navigation"
-
 import { PRICING_TIERS } from "@/config"
-import { cn } from "@/utils"
+import { cn, currencyFormatter } from "@/utils"
 
 const Page = () => {
-  const { user } = useUser()
-  const router = useRouter()
-
   const handleGetAccess = () => {}
-
-  const currencyFormatter = new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-  })
 
   return (
     <div className="font-san py-12">
       <MaxWidthWrapper className="px-6 md:px-12">
         <div className="mx-auto max-w-2xl sm:text-center">
           <Heading className="text-center text-5xl leading-[52px] sm:text-[4.5rem] sm:leading-[4.5rem] font-san tracking-[-3.6px]  font-normal">
-            Choose Your Investment Journey
+            Choose Your Cloud Journey
           </Heading>
           <p className="mt-6 text-lg sm:text-[1.25rem] !leading-7 font-san font-light text-gray-600 max-w-prose text-center text-pretty">
             Sinphox provides enterprise-grade, globally accessible
