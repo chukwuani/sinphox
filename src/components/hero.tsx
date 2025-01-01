@@ -17,7 +17,7 @@ const Hero = () => {
           </h1>
 
           <p
-            className="text-lg sm:text-[1.25rem] sm:!leading-7 font-san font-normal text-gray-600 animate-fade-up"
+            className="text-lg sm:text-[1.25rem] sm:!leading-7 font-san font-light text-muted-foreground animate-fade-up"
             style={{ animationDelay: "0.30s", animationFillMode: "both" }}
           >
             Get enterprise-grade cloud infrastructure without breaking the
@@ -31,7 +31,7 @@ const Hero = () => {
           >
             <div className="w-auto max-w-80">
               <ShinyButton
-                href="/login"
+                href="/products"
                 className="relative rounded-full z-10 h-14 w-full text-base shadow-lg transition-shadow duration-300 hover:shadow-xl"
               >
                 Get Started

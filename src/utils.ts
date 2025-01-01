@@ -5,11 +5,6 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-export const parseColor = (color: string) => {
-  const hex = color.startsWith("#") ? color.slice(1) : color
-  return parseInt(hex, 16)
-}
-
 export const dateFormatter = new Intl.DateTimeFormat("en-US", {
   month: "long",
   day: "numeric",
@@ -19,6 +14,12 @@ export const dateFormatter = new Intl.DateTimeFormat("en-US", {
 export const currencyFormatter = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
+})
+
+export const shortFormatter = new Intl.DateTimeFormat("en-US", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
 })
 
 export function toSentenceCase(str: string) {

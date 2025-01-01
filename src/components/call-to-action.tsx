@@ -1,55 +1,39 @@
 "use client"
 
-import { motion, useScroll, useTransform } from "framer-motion"
-import { useRef } from "react"
-
+import Link from "next/link"
 import { ShinyButton } from "./shiny-button"
+import { cn } from "@/utils"
+import { buttonVariants } from "./ui/button"
 
-export const CallToAction = () => {
-  const sectionRef = useRef(null)
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  })
-
-  const translateY = useTransform(scrollYProgress, [0, 1], [150, -150])
-
+const CallToAction = () => {
   return (
-    <section ref={sectionRef}>
-      <div className="container bg-brand-50 rounded-[2rem] py-16 px-6">
-        <div className="mx-auto max-w-[600px] relative">
-          <h2 className="text-primary text-center text-3xl font-normal tracking-tighter font-san">
-            Ready for your High-Performance Cloud Hosting Journey? Start Saving
-            on Cloud Costs Today
-          </h2>
+    <section className="flex flex-col lg:flex-row items-center justify-between gap-6">
+      <h2 className="text-primary text-4xl max-md:text-center md:text-5xl font-normal tracking-[-2px] font-san max-w-[700px]">
+        Ready for your High-Performance Cloud Hosting Journey?
+      </h2>
 
-          <motion.img
-            src={"/abstract-1.png"}
-            alt="abstract-1 Image"
-            width={360}
-            className="absolute -left-[400px] -top-[137px]"
-            style={{ translateY }}
-          />
-          <motion.img
-            src={"/abstract-2.png"}
-            alt="abstract-2 Image"
-            width={360}
-            className="absolute -right-[400px] -top-[19px]"
-            style={{ translateY }}
-          />
+      <div className="flex flex-col lg:flex-row justify-center items-center gap-4 max-lg:w-full">
+        <div className="w-full lg:w-fit">
+          <ShinyButton
+            href="/products"
+            className="relative rounded-full z-10 py-5 px-8 w-full text-xl shadow-lg transition-shadow duration-300 hover:shadow-xl"
+          >
+            Get Started
+          </ShinyButton>
         </div>
 
-        <div className="mt-10 flex justify-center items-center gap-4">
-          <div className="w-auto max-w-80">
-            <ShinyButton
-              href="/contact"
-              className="relative rounded-full z-10 h-14 w-full text-base shadow-lg transition-shadow duration-300 hover:shadow-xl"
-            >
-              Contact Sales
-            </ShinyButton>
-          </div>
-        </div>
+        <Link
+          href="/contact"
+          className={cn(
+            buttonVariants({ variant: "outline" }),
+            "inline-flex text-xl font-normal rounded-full w-full lg:w-fit py-5 px-8 h-auto"
+          )}
+        >
+          Contact Sales
+        </Link>
       </div>
     </section>
   )
 }
+
+export default CallToAction

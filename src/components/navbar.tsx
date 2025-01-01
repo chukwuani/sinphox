@@ -3,29 +3,29 @@
 import * as React from "react"
 import Link from "next/link"
 import Image from "next/image"
+import { usePathname } from "next/navigation"
+import { useUser } from "@clerk/nextjs"
 
 import { buttonVariants } from "./ui/button"
 import {
   NavigationMenu,
+  NavigationMenuContent,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
+  NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu"
 import { ShinyButton } from "./shiny-button"
-
-import { siteConfig } from "@/config"
 import { MobileNav } from "./mobile-nav"
+
+import { FREE_HOSTING, siteConfig } from "@/config"
 import { cn } from "@/utils"
-import { usePathname } from "next/navigation"
-import { useUser } from "@clerk/nextjs"
 
 export const Navbar = () => {
   const currentUser = useUser()
   const pathname = usePathname()
 
   const user = currentUser.isLoaded ? currentUser.user : null
-
-  console.log(pathname)
 
   return (
     <>
@@ -34,7 +34,7 @@ export const Navbar = () => {
           <p className="text-sm text-white">
             Host your website for FREE with reliable, fast, and easy-to-use web
             servers{" "}
-            <Link href="/contact" className="underline">
+            <Link href={FREE_HOSTING?.href || ""} className="underline">
               Reserve Now
             </Link>
           </p>
@@ -63,15 +63,45 @@ export const Navbar = () => {
 
           <NavigationMenu className="hidden md:flex">
             <NavigationMenuList>
-              {siteConfig.mainNav.map((navItems, index) => (
-                <NavigationMenuItem key={index} className="text-lg font-normal">
-                  <Link href={navItems.href} legacyBehavior passHref>
-                    <NavigationMenuLink className="group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-lg font-normal transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50">
-                      {navItems.title}
-                    </NavigationMenuLink>
-                  </Link>
-                </NavigationMenuItem>
-              ))}
+              {siteConfig.mainNav.map((item) =>
+                item?.items ? (
+                  <NavigationMenuItem
+                    key={item.title}
+                    className="text-lg font-normal"
+                  >
+                    <NavigationMenuTrigger className="group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-lg font-normal transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50">
+                      {item.title}
+                    </NavigationMenuTrigger>
+
+                    <NavigationMenuContent>
+                      <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+                        {item.items.map((item) => (
+                          <ListItem
+                            key={item.title}
+                            title={item.title}
+                            href={item.href}
+                          >
+                            {item.description}
+                          </ListItem>
+                        ))}
+                      </ul>
+                    </NavigationMenuContent>
+                  </NavigationMenuItem>
+                ) : (
+                  item.href && (
+                    <NavigationMenuItem
+                      key={item.title}
+                      className="text-lg font-normal"
+                    >
+                      <Link href={item.href} legacyBehavior passHref>
+                        <NavigationMenuLink className="group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-lg font-normal transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50">
+                          {item.title}
+                        </NavigationMenuLink>
+                      </Link>
+                    </NavigationMenuItem>
+                  )
+                )
+              )}
             </NavigationMenuList>
           </NavigationMenu>
 
@@ -102,7 +132,7 @@ export const Navbar = () => {
 
                 <div className="w-auto max-w-80">
                   <ShinyButton
-                    href="/login"
+                    href="/products"
                     className="relative rounded-full z-10 h-11 w-full text-base shadow-lg transition-shadow duration-300 hover:shadow-xl"
                   >
                     Get Started
@@ -118,3 +148,30 @@ export const Navbar = () => {
     </>
   )
 }
+
+const ListItem = React.forwardRef<
+  React.ElementRef<"a">,
+  React.ComponentPropsWithoutRef<"a">
+>(({ className, title, children, href, ...props }, ref) => {
+  return (
+    <li>
+      <NavigationMenuLink asChild>
+        <Link
+          ref={ref}
+          href={String(href)}
+          className={cn(
+            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
+            className
+          )}
+          {...props}
+        >
+          <div className="text-sm font-medium leading-none">{title}</div>
+          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+            {children}
+          </p>
+        </Link>
+      </NavigationMenuLink>
+    </li>
+  )
+})
+ListItem.displayName = "ListItem"

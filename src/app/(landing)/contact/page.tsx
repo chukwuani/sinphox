@@ -25,7 +25,7 @@ export default function Component() {
             <h1 className="text-5xl font-normal tracking-tight">
               How can we help you?
             </h1>
-            <p className="mt-6 text-lg font-san font-light text-gray-600 max-w-prose text-pretty">
+            <p className="mt-6 text-lg font-san font-light text-muted-foreground max-w-prose text-pretty">
               Whether you have a question, feedback, or just want to say hello,
               feel free to reach out. Our team is here to help and will get back
               to you as soon as possible.
@@ -35,46 +35,52 @@ export default function Component() {
           <div className="space-y-6">
             <div className="space-y-1">
               <h3 className="text-xl">Support</h3>
-              <a href="mailto:support@sinphox.cloud" className="text-gray-600">
+              <a
+                href="mailto:support@sinphox.cloud"
+                className="text-muted-foreground font-light"
+              >
                 support@sinphox.cloud
               </a>
             </div>
             <div className="space-y-1">
               <h3 className="text-xl">Sales</h3>
-              <a href="mailto:sales@sinphox.cloud" className="text-gray-600">
+              <a
+                href="mailto:sales@sinphox.cloud"
+                className="text-muted-foreground font-light"
+              >
                 sales@sinphox.cloud
               </a>
             </div>
           </div>
         </div>
 
-        <div className="bg-white border border-border rounded-3xl p-8">
+        <div className="bg-background border border-border rounded-3xl p-8">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <Input
-                className="bg-slate-50 border-0"
+                className="bg-brand-25 border-0"
                 placeholder="First name"
                 required
               />
               <Input
-                className="bg-slate-50 border-0"
+                className="bg-brand-25 border-0"
                 placeholder="Last name"
                 required
               />
             </div>
             <Input
-              className="bg-slate-50 border-0"
+              className="bg-brand-25 border-0"
               type="email"
               placeholder="Email"
               required
             />
             <Input
-              className="bg-slate-50 border-0"
+              className="bg-brand-25 border-0"
               placeholder="Topic"
               required
             />
             <Textarea
-              className="min-h-[150px] bg-slate-50 border-0"
+              className="min-h-[150px] bg-brand-25 border-0 text-base"
               placeholder="Message"
               required
             />
@@ -85,7 +91,7 @@ export default function Component() {
             >
               {isSubmitting ? "Submitting..." : "Submit"}
             </Button>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-muted-foreground font-light">
               By pressing submit you agree to the Ripple{" "}
               <Link href="/terms" className="underline">
                 Terms of Service

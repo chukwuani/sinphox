@@ -1,18 +1,68 @@
-// 👇 constant value in all uppercase
-export const FREE_QUOTA = {
-  maxEventsPerMonth: 100,
-  maxEventCategories: 3,
-} as const
+import { MainNavItem } from "../types"
 
-export const PRO_QUOTA = {
-  maxEventsPerMonth: 1000,
-  maxEventCategories: 10,
-} as const
+import { CloudCog } from "lucide-react"
+import { Icons } from "./components/icons"
+
+export enum PRODUCT_CATEGORIES {
+  CLOUD = "web hosting",
+  WORDPRESS = "wordpress",
+  BARE = "bare metal",
+  KUBERNETES = "kubernetes",
+  CLOUDGPU = "cloud GPU",
+  DATABASES = "databases",
+}
+
+export const PRODUCTS = [
+  {
+    title: "Virtual machines",
+    description:
+      "Sinphox VMs are simple, scalable virtual machines for all your web hosting and VPS hosting needs.",
+    icon: CloudCog,
+    href: "/products/cloud-compute",
+  },
+  {
+    title: "Wordpress Hosting",
+    description:
+      "Get premium WordPress hosting features including one-click installations, free site migrations, automatic backups, CDN integration, and staging environments.",
+    icon: Icons.wordpress,
+    href: "/products/wordpress",
+  },
+  {
+    title: "Bare metal",
+    description:
+      "Fully-managed dedicated server to get your app to market fast that's super simple to set up and cost-effective.",
+    icon: Icons.bareMetal,
+    href: "/products/bare-metal",
+  },
+  {
+    title: "Kubernetes",
+    description:
+      "Kubernetes is a managed solution that is easy to scale and includes a 99.95% SLA and free control plane.",
+    icon: Icons.kubernetes,
+    href: "/products/kubernetes",
+  },
+  {
+    title: "AI / ML",
+    description:
+      "Build, train, and deploy AI apps, and create AI agents with a suite of simple-to-use tools and GPU compute.",
+    icon: Icons.ai,
+    href: "/products/cloud-gpu",
+  },
+  {
+    title: "Managed databases",
+    description:
+      "Managed MongoDB, Kafka, MySQL, PostgreSQL, and Caching let you focus on your apps while we update and scale your databases.",
+    icon: Icons.database,
+    href: "/products/managed-databases",
+  },
+]
 
 export const PRICING_TIERS = [
   {
     title: "Cloud Compute",
+    href: "/products/cloud-compute",
     description: "Easy-to-use, affordable VMs for many common workloads",
+    category: PRODUCT_CATEGORIES.CLOUD,
     useCase:
       "These virtual machines run atop shared vCPUs, and are suitable for many business and personal applications: low traffic websites, blogs, CMS, dev/test environments, small databases, and much more.",
     buttonText: "Get Started",
@@ -24,7 +74,9 @@ export const PRICING_TIERS = [
   },
   {
     title: "Wordpress Premium",
+    href: "/products/wordpress",
     description: "Everything you need to create your website.",
+    category: PRODUCT_CATEGORIES.WORDPRESS,
     useCase: "",
     price: 8,
     buttonText: "Get Started",
@@ -51,8 +103,10 @@ export const PRICING_TIERS = [
   },
   {
     title: "Optimized Cloud Compute",
+    href: "/products/cloud-compute",
     description:
       "No noisy neighbors on these powerful VMs with built-in NVMe SSD.",
+    category: PRODUCT_CATEGORIES.CLOUD,
     useCase:
       "These virtual machines run atop fully dedicated, new generation AMD EPYC vCPUs. Dedicated vCPUs ensure that these machines deliver the fast, consistent performance that many business applications require.",
     price: 25,
@@ -63,8 +117,29 @@ export const PRICING_TIERS = [
     features: ["4 vCPU", "16GB Memory", "Unlimited Bandwidth", "80GB Storage"],
   },
   {
+    title: "Cloud Startup",
+    href: "/products/cloud-compute",
+    description: "Level up with more power and enhanced features.",
+    category: PRODUCT_CATEGORIES.CLOUD,
+    useCase:
+      "For compute bound applications, these VMs provide proportionally more CPU, more RAM and more NVMe SSD.",
+    price: 1000,
+    buttonText: "Get Started",
+    popular: false,
+    inverse: true,
+    free: false,
+    features: [
+      "16 vCPU",
+      "128GB Memory",
+      "Unlimited Bandwidth",
+      "2560GB Storage",
+    ],
+  },
+  {
     title: "Bare Metal",
+    href: "/products/bare-metal",
     description: "Single-tenant dedicated servers",
+    category: PRODUCT_CATEGORIES.BARE,
     useCase:
       "Bare Metal provides direct access to the full power of the physical hardware, without a virtualization layer. Bare Metal servers are always single-tenant, which means that only you have access to the resources of your server. Good for GenAI Workloads and HPC Applications",
     price: 700,
@@ -85,38 +160,32 @@ export const PRICING_TIERS = [
   },
 ]
 
-export type SiteConfig = typeof siteConfig
-export type MainNav = typeof siteConfig.mainNav
+export const FREE_HOSTING = PRICING_TIERS.find((item) => item.free)
 
-const links = {
+const SOCIAL_LINKS = {
   x: "https://twitter.com/Sinphox",
   instagram: "https://instagram.com/Sinphox",
   facebook: "https://facebook.com/Sinphox",
 }
 
+export type SiteConfig = typeof siteConfig
+export type MainNav = typeof siteConfig.mainNav
+
 export const siteConfig = {
   title: "Sinphox",
   description:
-    "Afia 99.3FM, Enugu. Your Number One Voice Of Enterprise! Discover the latest music tracks, explore captivating podcasts, or tune in to radio shows.",
+    "Enterprise-grade cloud hosting with 99.9% uptime, automatic scaling, affordability and 24/7 support. Deploy your applications with confidence.",
   url: "https://Sinphox.com",
-  ogImage: "https://Sinphox.com/opengraph-image.jpg",
-  links,
+  ogImage: "https://Sinphox.com/opengraph-image.png",
+  links: SOCIAL_LINKS,
   mainNav: [
     {
       title: "Products",
-      href: "/products",
-      external: false,
-      disabled: false,
+      items: PRODUCTS.map((item) => ({ ...item, items: [] })),
     },
     {
       title: "Pricing",
       href: "/pricing",
-      external: false,
-      disabled: false,
-    },
-    {
-      title: "Contact",
-      href: "/contact",
       external: false,
       disabled: false,
     },
@@ -126,7 +195,7 @@ export const siteConfig = {
       external: false,
       disabled: false,
     },
-  ],
+  ] satisfies MainNavItem[],
   footerNav: [
     {
       title: "Explore",

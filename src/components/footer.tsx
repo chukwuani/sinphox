@@ -4,17 +4,16 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { siteConfig } from "@/config"
+import { cn } from "@/utils"
 
 import JoinNewsletterForm from "./join-newsletter-form"
 import { Icons } from "./icons"
-
-import { cn } from "@/utils"
 import { Shell } from "./shell"
 import { buttonVariants } from "./ui/button"
 
 export default function Footer() {
   return (
-    <footer className="w-full flex justify-center p-6 sm:p-12 sm:pb-8">
+    <footer className="w-full flex justify-center p-6 sm:p-12 sm:pb-8 bg-brand-25 z-20 relative">
       <Shell className="!p-0">
         <section
           id="footer-content"

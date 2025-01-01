@@ -15,7 +15,7 @@ const Review = () => {
         </h1>
 
         <p
-          className="text-lg sm:text-[1.25rem] sm:!leading-8 font-san font-light text-gray-600 animate-fade-up"
+          className="text-lg sm:text-[1.25rem] sm:!leading-8 font-san font-light text-muted-foreground animate-fade-up"
           style={{ animationDelay: "0.30s", animationFillMode: "both" }}
         >
           Alex Johnson, Business Owner

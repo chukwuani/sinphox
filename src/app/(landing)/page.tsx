@@ -1,10 +1,10 @@
 "use client"
 
 import Hero from "@/components/hero"
-import Steps from "@/components/steps"
-import { CallToAction } from "@/components/call-to-action"
-import WhyChooseUs from "@/components/why-choose-us"
+import Products from "@/components/products"
 import Review from "@/components/review"
+import WhyChooseUs from "@/components/why-choose-us"
+import CallToAction from "@/components/call-to-action"
 import About from "@/components/about"
 
 const Page = () => {
@@ -12,12 +12,13 @@ const Page = () => {
     <>
       <Hero />
 
-      <Steps />
+      <Products />
 
       <About />
+
       <WhyChooseUs />
 
-      <Review />
+      {/* <Review /> */}
 
       <section className="py-24 px-6 sm:px-12">
         <CallToAction />

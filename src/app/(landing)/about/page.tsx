@@ -1,6 +1,13 @@
+import { Metadata } from "next"
+
 import { Heading } from "@/components/heading"
-import { CallToAction } from "@/components/call-to-action"
+import CallToAction from "@/components/call-to-action"
 import { Separator } from "@/components/ui/separator"
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL!),
+  title: "About",
+}
 
 export default function Component() {
   return (
@@ -10,7 +17,7 @@ export default function Component() {
         <Heading className="text-center text-5xl leading-[52px] sm:text-[4.5rem] sm:leading-[4.5rem] font-san tracking-[-3.6px] font-normal">
           Sinphox is for business builders
         </Heading>
-        <p className="mt-6 text-lg sm:text-[1.25rem] !leading-7 font-san font-light text-gray-600 text-center text-pretty">
+        <p className="mt-6 text-lg sm:text-[1.25rem] !leading-7 font-san font-light text-muted-foreground text-center text-pretty">
           We believe that cutting-edge cloud technology should be accessible to
           everyone—startups, small businesses, and enterprises alike.
         </p>
@@ -37,7 +44,7 @@ export default function Component() {
         </h2>
         <div className="space-y-6 col-span-2">
           <p
-            className="text-lg sm:text-[1.25rem] sm:!leading-8 font-san font-light text-primary/80 animate-fade-up"
+            className="text-lg sm:text-[1.25rem] sm:!leading-8 font-san font-light text-muted-foreground animate-fade-up"
             style={{ animationDelay: "0.30s", animationFillMode: "both" }}
           >
             Founded with the mission to deliver reliable, affordable, and secure
@@ -47,7 +54,7 @@ export default function Component() {
             that don't compromise on performance or security.
           </p>
           <p
-            className="text-lg sm:text-[1.25rem] sm:!leading-8 font-san font-light text-primary/80 animate-fade-up"
+            className="text-lg sm:text-[1.25rem] sm:!leading-8 font-san font-light text-muted-foreground animate-fade-up"
             style={{ animationDelay: "0.30s", animationFillMode: "both" }}
           >
             We aim to foster innovation by eliminating financial and technical
@@ -70,7 +77,7 @@ export default function Component() {
         </h2>
         <div className="space-y-6 col-span-2">
           <p
-            className="text-lg sm:text-[1.25rem] sm:!leading-8 font-san font-light text-primary/80 animate-fade-up"
+            className="text-lg sm:text-[1.25rem] sm:!leading-8 font-san font-light text-muted-foreground animate-fade-up"
             style={{ animationDelay: "0.30s", animationFillMode: "both" }}
           >
             We envision a world where cloud hosting is universally accessible,
@@ -84,7 +91,9 @@ export default function Component() {
         </div>
       </div>
 
-      <CallToAction />
+      <section className="py-24">
+        <CallToAction />
+      </section>
     </div>
   )
 }

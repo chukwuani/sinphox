@@ -45,7 +45,7 @@ const Pricing = () => {
 
             <div className="mt-[30px] flex items-baseline gap-1">
               <span className="text-6xl font-san font-bold leading-none tracking-tighter">
-                {tier.weeklyROI + "%"}
+                {tier.price}
               </span>
               <span
                 className={cn(

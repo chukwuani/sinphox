@@ -7,7 +7,7 @@ import { Input } from "./ui/input"
 import { Icons } from "./icons"
 
 import { cn, unknownError } from "@/utils"
-import { type EmailSchema, emailSchema } from "@/lib/validators/email-validator"
+import { type EmailSchema, emailSchema } from "@/lib/email-validator"
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"

@@ -1,5 +1,8 @@
 import Image from "next/image"
-import { Button } from "./ui/button"
+import Link from "next/link"
+
+import { buttonVariants } from "./ui/button"
+import { cn } from "@/utils"
 
 const About = () => {
   return (
@@ -9,16 +12,17 @@ const About = () => {
           className="text-5xl leading-[52px] font-san tracking-[-3.6px]  font-normal mt-3 mb-auto animate-fade-up max-w-[500px]"
           style={{ animationDelay: "0.20s", animationFillMode: "both" }}
         >
-          Get Free Web Hosting Now!
+          Redefining the Cloud, Together
         </h1>
 
         <p
-          className="text-lg sm:text-[1.25rem] sm:!leading-8 font-san font-normal text-gray-600 animate-fade-up"
+          className="text-lg sm:text-[1.25rem] sm:!leading-8 font-san font-light text-muted-foreground animate-fade-up"
           style={{ animationDelay: "0.30s", animationFillMode: "both" }}
         >
-          Looking for a cost-effective way to host your website? We've got you
-          covered! Our free virtual machine is perfect for startups, developers,
-          and small businesses ready to bring their projects to life.
+          We are committed to empowering our customers with the tools they need
+          to scale and succeed in today's digital landscape by offering
+          high-quality, cost-effective solutions that don't compromise on
+          performance or security.
         </p>
 
         <div
@@ -26,9 +30,15 @@ const About = () => {
           style={{ animationDelay: "0.40s", animationFillMode: "both" }}
         >
           <div className="w-auto max-w-80">
-            <Button className="relative rounded-full z-10 h-14 text-base">
-              Reserve now
-            </Button>
+            <Link
+              href="/about"
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                "relative rounded-full z-10 h-14 text-base"
+              )}
+            >
+              Learn More
+            </Link>
           </div>
         </div>
       </section>
@@ -49,4 +59,5 @@ const About = () => {
     </section>
   )
 }
+
 export default About

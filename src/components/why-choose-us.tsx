@@ -40,7 +40,7 @@ export default function WhyChooseUs() {
             <section className="flex flex-col gap-5 font-san max-w-[500px]">
               <h3 className="text-2xl font-normal">{feature.title}</h3>
 
-              <p className="text-lg text-gray-600 font-normal">
+              <p className="text-lg text-muted-foreground font-light">
                 {feature.description}
               </p>
             </section>

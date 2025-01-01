@@ -16,6 +16,12 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { AlignJustify } from "lucide-react"
 import { ShinyButton } from "./shiny-button"
 import { User } from "@clerk/nextjs/server"
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "./ui/accordion"
 
 export function MobileNav({ user }: { user: User | null }) {
   const pathname = usePathname()
@@ -40,9 +46,9 @@ export function MobileNav({ user }: { user: User | null }) {
             </Button>
           </SheetTrigger>
 
-          <SheetContent side="right" className="pl-6 pr-7 pt-9">
+          <SheetContent side="right" className="pl-6 pr-7 pt-9 overflow-auto">
             <section className="w-full flex flex-col h-full">
-              <section className="flex flex-col h-full justify-between">
+              <section className="flex flex-col h-full justify-between gap-4">
                 <section className="flex flex-col gap-5">
                   <Link
                     href="/"
@@ -64,26 +70,49 @@ export function MobileNav({ user }: { user: User | null }) {
 
                   <section className="-mx-2 flex flex-1 flex-col">
                     {siteConfig.mainNav.map((item, index) => (
-                      <Link
-                        key={index}
-                        href={item.href}
-                        className={cn(
-                          buttonVariants({ variant: "ghost" }),
-                          "w-full justify-start group flex items-center gap-x-2.5 rounded-md px-2 py-1.5 text-sm font-medium leading-6 text-zinc-700 hover:bg-gray-50 transition"
-                        )}
-                      >
-                        {item.title}
-                      </Link>
+                      <>
+                        {item.items ? (
+                          <Accordion type="multiple" className="w-full">
+                            <AccordionItem
+                              className="border-b-0"
+                              value={item.title}
+                              key={index}
+                            >
+                              <AccordionTrigger className="text-sm capitalize px-2">
+                                {item.title}
+                              </AccordionTrigger>
 
-                      // <MobileLink
-                      //   key={index}
-                      //   href={item.href}
-                      //   pathname={pathname}
-                      //   setOpen={setOpen}
-                      //   disabled={item.disabled}
-                      // >
-                      //   {item.title}
-                      // </MobileLink>
+                              <AccordionContent>
+                                <div className="flex flex-col space-y-2">
+                                  {item.items?.map((subItem, index) => (
+                                    <Link
+                                      key={index}
+                                      href={subItem.href}
+                                      className="w-full justify-start group items-center gap-x-2.5 group inline-flex rounded-md bg-background px-2 py-4 text-sm font-normal hover:underline hover:text-accent-foreground focus:underline focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:underline data-[state=open]:underline transition ml-3"
+                                    >
+                                      <subItem.icon
+                                        color="#007D2E"
+                                        size={20}
+                                        className="size-5"
+                                      />
+                                      {subItem.title}
+                                    </Link>
+                                  ))}
+                                </div>
+                              </AccordionContent>
+                            </AccordionItem>
+                          </Accordion>
+                        ) : (
+                          <Link
+                            key={index}
+                            href={item.href}
+                            onClick={() => setOpen(false)}
+                            className="group inline-flex w-full rounded-md bg-background px-2 py-4 text-sm font-normal transition-colors hover:underline hover:text-accent-foreground focus:underline focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:underline data-[state=open]:underline"
+                          >
+                            {item.title}
+                          </Link>
+                        )}
+                      </>
                     ))}
                   </section>
                 </section>
@@ -114,7 +143,7 @@ export function MobileNav({ user }: { user: User | null }) {
 
                     <div className="w-full">
                       <ShinyButton
-                        href="/login"
+                        href="/products"
                         className="relative rounded-full z-10 h-11 w-fit text-sm shadow-lg transition-shadow duration-300 hover:shadow-xl"
                       >
                         Get Started
