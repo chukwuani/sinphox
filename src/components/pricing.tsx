@@ -17,7 +17,7 @@ const Pricing = () => {
 
             <p className="text-lg sm:text-[1.25rem] !leading-7 font-san font-light text-primary/80 animate-fade-up">
               We offer a range of pricing plans to help you get the most out of
-              our service
+              our service.
             </p>
           </div>
         </div>
