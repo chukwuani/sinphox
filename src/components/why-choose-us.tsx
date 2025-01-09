@@ -27,7 +27,7 @@ export default function WhyChooseUs() {
   ]
 
   return (
-    <section className="flex flex-col gap-[72px] p-6 md:p-12" id="about">
+    <section className="flex flex-col gap-[72px]" id="about">
       <h2 className="font-san text-5xl font-normal max-w-[450px] tracking-[-2px]">
         Why Choose US?
       </h2>

@@ -15,7 +15,9 @@ const Page = () => {
 
       <About />
 
-      <WhyChooseUs />
+      <section className="p-6 md:p-12">
+        <WhyChooseUs />
+      </section>
 
       <section className="py-24 px-6 sm:px-12">
         <CallToAction />

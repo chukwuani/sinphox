@@ -19,6 +19,7 @@ export const PRODUCTS = [
       "Sinphox VMs are simple, scalable virtual machines for all your web hosting and VPS hosting needs.",
     icon: CloudCog,
     href: "/products/cloud-compute",
+    category: PRODUCT_CATEGORIES.CLOUD,
   },
   {
     title: "Wordpress Hosting",
@@ -26,6 +27,7 @@ export const PRODUCTS = [
       "Get premium WordPress hosting features including one-click installations, free site migrations, automatic backups, CDN integration, and staging environments.",
     icon: Icons.wordpress,
     href: "/products/wordpress",
+    category: PRODUCT_CATEGORIES.WORDPRESS,
   },
   {
     title: "Bare metal",
@@ -33,20 +35,23 @@ export const PRODUCTS = [
       "Fully-managed dedicated server to get your app to market fast that's super simple to set up and cost-effective.",
     icon: Icons.bareMetal,
     href: "/products/bare-metal",
+    category: PRODUCT_CATEGORIES.BARE,
   },
-  // {
-  //   title: "Kubernetes",
-  //   description:
-  //     "Kubernetes is a managed solution that is easy to scale and includes a 99.95% SLA and free control plane.",
-  //   icon: Icons.kubernetes,
-  //   href: "/products/kubernetes",
-  // },
+  {
+    title: "Kubernetes",
+    description:
+      "Kubernetes is a managed solution that is easy to scale and includes a 99.95% SLA and free control plane.",
+    icon: Icons.kubernetes,
+    href: "/products/kubernetes",
+    category: PRODUCT_CATEGORIES.KUBERNETES,
+  },
   {
     title: "AI / ML",
     description:
       "Build, train, and deploy AI apps, and create AI agents with a suite of simple-to-use tools and GPU compute.",
     icon: Icons.ai,
     href: "/products/cloud-gpu",
+    category: PRODUCT_CATEGORIES.CLOUDGPU,
   },
   {
     title: "Managed databases",
@@ -54,6 +59,7 @@ export const PRODUCTS = [
       "Managed PostgreSQL database let you focus on your apps while we update and scale your databases.",
     icon: Icons.database,
     href: "/products/databases",
+    category: PRODUCT_CATEGORIES.DATABASES,
   },
 ]
 
