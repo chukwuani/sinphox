@@ -1,11 +1,11 @@
-import { DocumentIcon } from "@sanity/icons"
+import { DocumentTextIcon } from "@sanity/icons"
 import { defineField, defineType } from "sanity"
 
 export const privacyType = defineType({
   name: "privacy",
   title: "Privacy",
   type: "document",
-  icon: DocumentIcon,
+  icon: DocumentTextIcon,
   fields: [
     defineField({
       name: "title",

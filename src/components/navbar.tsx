@@ -18,7 +18,7 @@ import {
 import { ShinyButton } from "./shiny-button"
 import { MobileNav } from "./mobile-nav"
 
-import { FREE_HOSTING, siteConfig } from "@/config"
+import { siteConfig } from "@/config"
 import { cn } from "@/utils"
 
 export const Navbar = () => {
@@ -34,7 +34,7 @@ export const Navbar = () => {
           <p className="text-sm text-white">
             Host your website for FREE with reliable, fast, and easy-to-use web
             servers{" "}
-            <Link href={FREE_HOSTING?.href || ""} className="underline">
+            <Link href="/pricing" className="underline">
               Reserve Now
             </Link>
           </p>

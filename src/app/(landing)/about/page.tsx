@@ -27,7 +27,7 @@ export default function Component() {
       <div className="grid grid-cols-1 mb-24">
         <div className="rounded-[2rem] overflow-hidden aspect-video">
           <img
-            src="/about-img.jpg"
+            src="/about-img.webp"
             alt="Network Cables"
             className="w-full h-full object-cover aspect-video"
           />

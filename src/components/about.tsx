@@ -53,7 +53,7 @@ const About = () => {
           height={900}
           width={900}
           quality={100}
-          src="/about-img.jpg"
+          src="/about-img.webp"
         />
       </div>
     </section>

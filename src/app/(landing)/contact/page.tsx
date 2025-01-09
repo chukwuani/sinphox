@@ -1,22 +1,12 @@
-"use client"
+import { Metadata } from "next"
+import ContactForm from "@/components/contact-form"
 
-import Link from "next/link"
-import { useState } from "react"
-
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL!),
+  title: "Contact",
+}
 
 export default function Component() {
-  const [isSubmitting, setIsSubmitting] = useState(false)
-
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    setIsSubmitting(true)
-    // Add your form submission logic here
-    setTimeout(() => setIsSubmitting(false), 1000)
-  }
-
   return (
     <div className="w-full min-h-screen bg-background p-6 lg:p-12 flex items-center justify-center">
       <div className="w-full max-w-6xl grid lg:grid-cols-2 gap-12 items-start">
@@ -54,56 +44,7 @@ export default function Component() {
           </div>
         </div>
 
-        <div className="bg-background border border-border rounded-3xl p-8">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
-              <Input
-                className="bg-brand-25 border-0"
-                placeholder="First name"
-                required
-              />
-              <Input
-                className="bg-brand-25 border-0"
-                placeholder="Last name"
-                required
-              />
-            </div>
-            <Input
-              className="bg-brand-25 border-0"
-              type="email"
-              placeholder="Email"
-              required
-            />
-            <Input
-              className="bg-brand-25 border-0"
-              placeholder="Topic"
-              required
-            />
-            <Textarea
-              className="min-h-[150px] bg-brand-25 border-0 text-base"
-              placeholder="Message"
-              required
-            />
-            <Button
-              className="w-32 rounded-full"
-              type="submit"
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? "Submitting..." : "Submit"}
-            </Button>
-            <p className="text-sm text-muted-foreground font-light">
-              By pressing submit you agree to the Ripple{" "}
-              <Link href="/terms" className="underline">
-                Terms of Service
-              </Link>{" "}
-              and{" "}
-              <Link href="/privacy" className="underline">
-                Privacy Policy
-              </Link>
-              .
-            </p>
-          </form>
-        </div>
+        <ContactForm />
       </div>
     </div>
   )

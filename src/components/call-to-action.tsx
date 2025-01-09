@@ -12,11 +12,11 @@ const CallToAction = () => {
         Ready for your High-Performance Cloud Hosting Journey?
       </h2>
 
-      <div className="flex flex-col lg:flex-row justify-center items-center gap-4 max-lg:w-full">
-        <div className="w-full lg:w-fit">
+      <div className="flex flex-wrap justify-center items-center gap-4 max-lg:w-full">
+        <div className="w-fit">
           <ShinyButton
             href="/products"
-            className="relative rounded-full z-10 py-5 px-8 w-full text-xl shadow-lg transition-shadow duration-300 hover:shadow-xl"
+            className="relative rounded-full z-10 py-3 px-6 lg:py-5 lg:px-8 w-full lg:text-xl shadow-lg transition-shadow duration-300 hover:shadow-xl"
           >
             Get Started
           </ShinyButton>
@@ -26,7 +26,7 @@ const CallToAction = () => {
           href="/contact"
           className={cn(
             buttonVariants({ variant: "outline" }),
-            "inline-flex text-xl font-normal rounded-full w-full lg:w-fit py-5 px-8 h-auto"
+            "inline-flex font-normal rounded-full lg:text-xl w-fit py-3 px-6 lg:py-5 lg:px-8 h-auto"
           )}
         >
           Contact Sales

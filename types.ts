@@ -1,3 +1,7 @@
+import { COUNTRIES } from "@/utils"
+
+export type SelectMenuOption = (typeof COUNTRIES)[number]
+
 export interface NavItem {
   title: string
   href?: string

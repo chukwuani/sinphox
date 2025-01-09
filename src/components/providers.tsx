@@ -33,16 +33,7 @@ export const Providers = ({ children }: PropsWithChildren) => {
 
   return (
     <NextUIProvider navigate={router.push}>
-      <ThemeProvider
-        attribute="class"
-        defaultTheme="light"
-        enableSystem
-        disableTransitionOnChange
-      >
-        <QueryClientProvider client={queryClient}>
-          {children}
-        </QueryClientProvider>
-      </ThemeProvider>
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
     </NextUIProvider>
   )
 }

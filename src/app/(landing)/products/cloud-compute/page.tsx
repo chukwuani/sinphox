@@ -1,23 +1,21 @@
-"use client"
-
+import { Metadata } from "next"
 import Link from "next/link"
-import { useState } from "react"
 
-import { Button, buttonVariants } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
+import { buttonVariants } from "@/components/ui/button"
+import ReserveForm from "@/components/reserve-form"
 
 import { cn } from "@/utils"
+import { PRICING_TIERS, PRODUCT_CATEGORIES } from "@/config"
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL!),
+  title: "Cloud Compute",
+}
 
 export default function Component() {
-  const [isSubmitting, setIsSubmitting] = useState(false)
-
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    setIsSubmitting(true)
-    // Add your form submission logic here
-    setTimeout(() => setIsSubmitting(false), 1000)
-  }
+  const packages = PRICING_TIERS.filter(
+    (item) => item.category === PRODUCT_CATEGORIES.CLOUD
+  ).map((item) => item.title)
 
   return (
     <div className="w-full min-h-screen bg-background p-6 lg:p-12 flex items-center justify-center relative overflow-hidden">
@@ -28,75 +26,31 @@ export default function Component() {
               Globally-Available Compute for All Workloads
             </h1>
             <p className="mt-6 text-lg font-san font-light text-muted-foreground max-w-prose text-pretty">
-              Vultr Cloud Compute provides developers and businesses with
+              Sinphox Cloud Compute provides developers and businesses with
               easy-to-deploy, scalable, globally available compute power for
               every workload and budget.
             </p>
           </div>
 
-          <div className="space-y-6">
-            <Link
-              href="/pricing"
-              className={cn(
-                buttonVariants({ variant: "outline" }),
-                "inline-flex text-lg font-normal rounded-full"
-              )}
-            >
-              View Pricing
-            </Link>
+          <div className="space-y-1">
+            <h3 className="text-muted-foreground font-light">
+              Don't know what to get?
+            </h3>
+            <div className="space-y-6">
+              <Link
+                href="/pricing"
+                className={cn(
+                  buttonVariants({ variant: "outline" }),
+                  "inline-flex font-normal rounded-full"
+                )}
+              >
+                View Pricing
+              </Link>
+            </div>
           </div>
         </div>
 
-        <div className="bg-background border border-border rounded-3xl p-8 z-10">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
-              <Input
-                className="bg-brand-25 border-0"
-                placeholder="First name"
-                required
-              />
-              <Input
-                className="bg-brand-25 border-0"
-                placeholder="Last name"
-                required
-              />
-            </div>
-            <Input
-              className="bg-brand-25 border-0"
-              type="email"
-              placeholder="Business Email"
-              required
-            />
-            <Input
-              className="bg-brand-25 border-0"
-              placeholder="Country"
-              required
-            />
-            <Textarea
-              className="min-h-[150px] bg-brand-25 border-0 text-base"
-              placeholder="Message"
-              required
-            />
-            <Button
-              className="w-32 rounded-full"
-              type="submit"
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? "Submitting..." : "Reserve now"}
-            </Button>
-            <p className="text-sm text-muted-foreground font-light">
-              By pressing submit you agree to the Sinphox{" "}
-              <Link href="/terms" className="underline">
-                Terms of Service
-              </Link>{" "}
-              and{" "}
-              <Link href="/privacy" className="underline">
-                Privacy Policy
-              </Link>
-              .
-            </p>
-          </form>
-        </div>
+        <ReserveForm productName="Cloud Compute" packages={packages} />
       </div>
 
       <svg
@@ -156,8 +110,8 @@ export default function Component() {
             y2="39.866"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#007BFC"></stop>
-            <stop offset="1" stop-color="#007BFC" stop-opacity="0"></stop>
+            <stop stopColor="#007BFC"></stop>
+            <stop offset="1" stopColor="#007BFC" stopOpacity="0"></stop>
           </linearGradient>
           <linearGradient
             id="b"
@@ -167,8 +121,8 @@ export default function Component() {
             y2="82.92"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#007BFC"></stop>
-            <stop offset="1" stop-color="#007BFC" stop-opacity="0"></stop>
+            <stop stopColor="#007BFC"></stop>
+            <stop offset="1" stopColor="#007BFC" stopOpacity="0"></stop>
           </linearGradient>
           <linearGradient
             id="c"
@@ -178,8 +132,8 @@ export default function Component() {
             y2="125.972"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#007BFC"></stop>
-            <stop offset="1" stop-color="#007BFC" stop-opacity="0"></stop>
+            <stop stopColor="#007BFC"></stop>
+            <stop offset="1" stopColor="#007BFC" stopOpacity="0"></stop>
           </linearGradient>
           <linearGradient
             id="d"
@@ -189,8 +143,8 @@ export default function Component() {
             y2="169.026"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#007BFC"></stop>
-            <stop offset="1" stop-color="#007BFC" stop-opacity="0"></stop>
+            <stop stopColor="#007BFC"></stop>
+            <stop offset="1" stopColor="#007BFC" stopOpacity="0"></stop>
           </linearGradient>
           <linearGradient
             id="e"
@@ -200,8 +154,8 @@ export default function Component() {
             y2="212.082"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#007BFC"></stop>
-            <stop offset="1" stop-color="#007BFC" stop-opacity="0"></stop>
+            <stop stopColor="#007BFC"></stop>
+            <stop offset="1" stopColor="#007BFC" stopOpacity="0"></stop>
           </linearGradient>
           <linearGradient
             id="f"
@@ -211,8 +165,8 @@ export default function Component() {
             y2="473.07"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#007BFC" stop-opacity="0"></stop>
-            <stop offset="1" stop-color="#007BFC"></stop>
+            <stop stopColor="#007BFC" stopOpacity="0"></stop>
+            <stop offset="1" stopColor="#007BFC"></stop>
           </linearGradient>
           <linearGradient
             id="g"
@@ -222,8 +176,8 @@ export default function Component() {
             y2="416.856"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#007BFC" stop-opacity="0"></stop>
-            <stop offset="1" stop-color="#007BFC"></stop>
+            <stop stopColor="#007BFC" stopOpacity="0"></stop>
+            <stop offset="1" stopColor="#007BFC"></stop>
           </linearGradient>
           <linearGradient
             id="h"
@@ -233,8 +187,8 @@ export default function Component() {
             y2="360.638"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#007BFC" stop-opacity="0"></stop>
-            <stop offset="1" stop-color="#007BFC"></stop>
+            <stop stopColor="#007BFC" stopOpacity="0"></stop>
+            <stop offset="1" stopColor="#007BFC"></stop>
           </linearGradient>
           <linearGradient
             id="i"
@@ -244,8 +198,8 @@ export default function Component() {
             y2="304.423"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#007BFC" stop-opacity="0"></stop>
-            <stop offset="1" stop-color="#007BFC"></stop>
+            <stop stopColor="#007BFC" stopOpacity="0"></stop>
+            <stop offset="1" stopColor="#007BFC"></stop>
           </linearGradient>
           <linearGradient
             id="j"
@@ -255,8 +209,8 @@ export default function Component() {
             y2="248.206"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#007BFC" stop-opacity="0"></stop>
-            <stop offset="1" stop-color="#007BFC"></stop>
+            <stop stopColor="#007BFC" stopOpacity="0"></stop>
+            <stop offset="1" stopColor="#007BFC"></stop>
           </linearGradient>
         </defs>
       </svg>

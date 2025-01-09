@@ -33,12 +33,9 @@ const JoinNewsletterForm = () => {
   const onSubmit = async (data: EmailSchema) => {
     setLoading(true)
     try {
-      await axios.post(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/email/newsletter`,
-        {
-          email: data.email,
-        }
-      )
+      const res = await axios.post(`/api/email/newsletter`, {
+        email: data.email,
+      })
 
       toast.success("Thank You for Joining Us!", {
         description: "You have been subscribed to our newsletter.",

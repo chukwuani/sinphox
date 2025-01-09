@@ -74,12 +74,6 @@ const PricingCard = () => {
             >
               {PRODUCT_CATEGORIES.DATABASES}
             </SelectItem>
-            <SelectItem
-              className="capitalize"
-              value={PRODUCT_CATEGORIES.KUBERNETES}
-            >
-              {PRODUCT_CATEGORIES.KUBERNETES}
-            </SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -98,7 +92,7 @@ const PricingCard = () => {
             </h3>
 
             <p className=" mt-5 font-san text-base tracking-tight text-muted-foreground">
-              {tier.useCase}
+              {tier.description}
             </p>
 
             <div className="mt-6 flex items-center gap-x-4">
@@ -122,7 +116,7 @@ const PricingCard = () => {
             <div className="h-full rounded-2xl bg-[#f4f5ff] py-8 text-center lg:flex lg:flex-col lg:justify-center">
               <div className="mx-auto max-w-xs py-8">
                 <p className="text-base font-semibold text-muted-foreground">
-                  {tier.description}
+                  {tier.headline}
                 </p>
 
                 {tier.free ? (

@@ -26,7 +26,7 @@ export default async function TermsPage() {
   })
 
   const content: TypedObject[] = terms?.data?.body
-  const lastReviewd: string = terms?.data?.publishedAt
+  const lastReviewd: string = terms?.data.publishedAt
 
   const date = new Date(lastReviewd)
 

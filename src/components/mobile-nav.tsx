@@ -72,11 +72,15 @@ export function MobileNav({ user }: { user: User | null }) {
                     {siteConfig.mainNav.map((item, index) => (
                       <>
                         {item.items ? (
-                          <Accordion type="multiple" className="w-full">
+                          <Accordion
+                            key={index}
+                            type="multiple"
+                            className="w-full"
+                          >
                             <AccordionItem
                               className="border-b-0"
                               value={item.title}
-                              key={index}
+                              key={item.title}
                             >
                               <AccordionTrigger className="text-sm capitalize px-2">
                                 {item.title}
@@ -86,7 +90,7 @@ export function MobileNav({ user }: { user: User | null }) {
                                 <div className="flex flex-col space-y-2">
                                   {item.items?.map((subItem, index) => (
                                     <Link
-                                      key={index}
+                                      key={subItem.title}
                                       href={subItem.href}
                                       className="w-full justify-start group items-center gap-x-2.5 group inline-flex rounded-md bg-background px-2 py-4 text-sm font-normal hover:underline hover:text-accent-foreground focus:underline focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:underline data-[state=open]:underline transition ml-3"
                                     >

@@ -60,7 +60,7 @@ const Hero = () => {
             height={900}
             width={900}
             quality={100}
-            src="/cloud-hero-img.jpg"
+            src="/cloud-hero-img.webp"
           />
         </div>
       </section>
