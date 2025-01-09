@@ -37,14 +37,14 @@ export const PRODUCTS = [
     href: "/products/bare-metal",
     category: PRODUCT_CATEGORIES.BARE,
   },
-  {
-    title: "Kubernetes",
-    description:
-      "Kubernetes is a managed solution that is easy to scale and includes a 99.95% SLA and free control plane.",
-    icon: Icons.kubernetes,
-    href: "/products/kubernetes",
-    category: PRODUCT_CATEGORIES.KUBERNETES,
-  },
+  // {
+  //   title: "Kubernetes",
+  //   description:
+  //     "Kubernetes is a managed solution that is easy to scale and includes a 99.95% SLA and free control plane.",
+  //   icon: Icons.kubernetes,
+  //   href: "/products/kubernetes",
+  //   category: PRODUCT_CATEGORIES.KUBERNETES,
+  // },
   {
     title: "AI / ML",
     description:
