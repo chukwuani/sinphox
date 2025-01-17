@@ -23,7 +23,7 @@ export default function Component() {
   return (
     <div className="relative pointer-events-none">
       {/* Coming Soon Overlay */}
-      <div className="absolute inset-0 bg-background/80 backdrop-blur-sm flex flex-col items-center justify-center space-y-4 z-20 p-6 lg:p-12">
+      <div className="absolute inset-0 bg-background/80 backdrop-blur-md flex flex-col items-center justify-center space-y-4 z-20 p-6 lg:p-12">
         <Badge
           className="mb-4 rounded-full text-base py-[0.5rem] bg-brand-700 text-white"
           variant="default"
