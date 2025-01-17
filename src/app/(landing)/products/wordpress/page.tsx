@@ -21,11 +21,14 @@ export default function Component() {
   ).map((item) => item.title)
 
   return (
-    <div className="relative min-h-screen">
+    <div className="relative pointer-events-none">
       {/* Coming Soon Overlay */}
       <div className="absolute inset-0 bg-background/80 backdrop-blur-sm flex flex-col items-center justify-center space-y-4 z-20 p-6 lg:p-12">
-        <Badge className="mb-4" variant="secondary">
-          Coming Soon
+        <Badge
+          className="mb-4 rounded-full text-base py-[0.5rem] bg-brand-700 text-white"
+          variant="default"
+        >
+          Coming Soon!
         </Badge>
 
         <div className="mx-auto max-w-2xl flex flex-col items-center justify-center sm:text-center mb-16">
@@ -39,7 +42,7 @@ export default function Component() {
         </div>
       </div>
 
-      <div className="relative w-full min-h-screen bg-background p-6 lg:p-12 flex items-center justify-center overflow-hidden">
+      <div className="relative w-full bg-background p-6 lg:p-12 flex items-center justify-center overflow-hidden">
         <div className="w-full max-w-6xl grid lg:grid-cols-2 gap-12 items-start z-10">
           <div className="space-y-12">
             <div className="space-y-6">

@@ -7,7 +7,6 @@ import { Providers } from "@/components/providers"
 import { cn } from "@/utils"
 
 import "./globals.css"
-import { ClerkProvider } from "@clerk/nextjs"
 import { siteConfig } from "@/config"
 
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-sans" })
@@ -90,20 +89,14 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <ClerkProvider>
-      <html
-        lang="en"
-        className={cn(
-          dmSans.variable,
-          eb_garamond.variable,
-          GeistSans.variable
-        )}
-      >
-        <body className="min-h-[calc(100vh-1px)] flex flex-col font-san bg-background text-primary antialiased relative flex-1 overflow-x-hidden">
-          <Providers>{children}</Providers>
-          <Toaster richColors />
-        </body>
-      </html>
-    </ClerkProvider>
+    <html
+      lang="en"
+      className={cn(dmSans.variable, eb_garamond.variable, GeistSans.variable)}
+    >
+      <body className="min-h-[calc(100vh-1px)] flex flex-col font-san bg-background text-primary antialiased relative flex-1 overflow-x-hidden">
+        <Providers>{children}</Providers>
+        <Toaster richColors />
+      </body>
+    </html>
   )
 }

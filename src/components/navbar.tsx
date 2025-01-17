@@ -4,7 +4,6 @@ import * as React from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
-import { useUser } from "@clerk/nextjs"
 
 import { buttonVariants } from "./ui/button"
 import {
@@ -22,10 +21,7 @@ import { siteConfig } from "@/config"
 import { cn } from "@/utils"
 
 export const Navbar = () => {
-  const currentUser = useUser()
   const pathname = usePathname()
-
-  const user = currentUser.isLoaded ? currentUser.user : null
 
   return (
     <>
@@ -106,43 +102,27 @@ export const Navbar = () => {
           </NavigationMenu>
 
           <div className="hidden md:flex items-center gap-4">
-            {user ? (
-              <>
-                <div className="w-auto max-w-80">
-                  <ShinyButton
-                    href="/dashboard"
-                    isArrow
-                    className="relative rounded-full z-10 h-11 px-6 w-full text-sm shadow-lg transition-shadow duration-300 hover:shadow-xl"
-                  >
-                    Dashboard
-                  </ShinyButton>
-                </div>
-              </>
-            ) : (
-              <>
-                <Link
-                  href="/contact"
-                  className={cn(
-                    buttonVariants({ variant: "outline" }),
-                    "inline-flex text-lg font-normal rounded-full"
-                  )}
-                >
-                  Contact Sales
-                </Link>
+            <Link
+              href="/contact"
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                "inline-flex text-lg font-normal rounded-full"
+              )}
+            >
+              Contact Sales
+            </Link>
 
-                <div className="w-auto max-w-80">
-                  <ShinyButton
-                    href="/products"
-                    className="relative rounded-full z-10 h-11 w-full text-base shadow-lg transition-shadow duration-300 hover:shadow-xl"
-                  >
-                    Get Started
-                  </ShinyButton>
-                </div>
-              </>
-            )}
+            <div className="w-auto max-w-80">
+              <ShinyButton
+                href="/products"
+                className="relative rounded-full z-10 h-11 w-full text-base shadow-lg transition-shadow duration-300 hover:shadow-xl"
+              >
+                Get Started
+              </ShinyButton>
+            </div>
           </div>
 
-          <MobileNav user={JSON.parse(JSON.stringify(user))} />
+          <MobileNav />
         </header>
       </nav>
     </>

@@ -15,7 +15,7 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { AlignJustify } from "lucide-react"
 import { ShinyButton } from "./shiny-button"
-import { User } from "@clerk/nextjs/server"
+
 import {
   Accordion,
   AccordionContent,
@@ -23,7 +23,7 @@ import {
   AccordionTrigger,
 } from "./ui/accordion"
 
-export function MobileNav({ user }: { user: User | null }) {
+export function MobileNav() {
   const pathname = usePathname()
   const { isDesktop } = useMediaQuery()
 
@@ -121,40 +121,26 @@ export function MobileNav({ user }: { user: User | null }) {
                   </section>
                 </section>
 
-                {user ? (
-                  <>
-                    <div className="w-auto max-w-80">
-                      <ShinyButton
-                        href="/dashboard"
-                        isArrow
-                        className="relative rounded-full z-10 h-11 px-6 w-full text-sm shadow-lg transition-shadow duration-300 hover:shadow-xl"
-                      >
-                        Dashboard
-                      </ShinyButton>
-                    </div>
-                  </>
-                ) : (
-                  <div className="flex flex-wrap items-center gap-4 w-full">
-                    <Link
-                      href="/contact"
-                      className={cn(
-                        buttonVariants({ variant: "outline" }),
-                        "inline-flex text-sm font-normal rounded-full w-fit"
-                      )}
-                    >
-                      Contact Sales
-                    </Link>
+                <div className="flex flex-wrap items-center gap-4 w-full">
+                  <Link
+                    href="/contact"
+                    className={cn(
+                      buttonVariants({ variant: "outline" }),
+                      "inline-flex text-sm font-normal rounded-full w-fit"
+                    )}
+                  >
+                    Contact Sales
+                  </Link>
 
-                    <div className="w-full">
-                      <ShinyButton
-                        href="/products"
-                        className="relative rounded-full z-10 h-11 w-fit text-sm shadow-lg transition-shadow duration-300 hover:shadow-xl"
-                      >
-                        Get Started
-                      </ShinyButton>
-                    </div>
+                  <div className="w-full">
+                    <ShinyButton
+                      href="/products"
+                      className="relative rounded-full z-10 h-11 w-fit text-sm shadow-lg transition-shadow duration-300 hover:shadow-xl"
+                    >
+                      Get Started
+                    </ShinyButton>
                   </div>
-                )}
+                </div>
               </section>
             </section>
           </SheetContent>
