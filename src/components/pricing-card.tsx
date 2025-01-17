@@ -53,14 +53,16 @@ const PricingCard = () => {
             <SelectItem className="capitalize" value={PRODUCT_CATEGORIES.CLOUD}>
               {PRODUCT_CATEGORIES.CLOUD}
             </SelectItem>
-            <SelectItem
+
+            <SelectItem className="capitalize" value={PRODUCT_CATEGORIES.BARE}>
+              {PRODUCT_CATEGORIES.BARE}
+            </SelectItem>
+
+            {/* <SelectItem
               className="capitalize"
               value={PRODUCT_CATEGORIES.CLOUDGPU}
             >
               {PRODUCT_CATEGORIES.CLOUDGPU}
-            </SelectItem>
-            <SelectItem className="capitalize" value={PRODUCT_CATEGORIES.BARE}>
-              {PRODUCT_CATEGORIES.BARE}
             </SelectItem>
             <SelectItem
               className="capitalize"
@@ -74,6 +76,12 @@ const PricingCard = () => {
             >
               {PRODUCT_CATEGORIES.DATABASES}
             </SelectItem>
+            <SelectItem
+              className="capitalize"
+              value={PRODUCT_CATEGORIES.KUBERNETES}
+            >
+              {PRODUCT_CATEGORIES.KUBERNETES}
+            </SelectItem> */}
           </SelectContent>
         </Select>
       </div>
