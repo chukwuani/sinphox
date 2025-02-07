@@ -1,11 +1,19 @@
 "use client"
 
 import { Icons } from "@/components/icons"
-import { buttonVariants } from "@/components/ui/button"
 
-import { PRICING_TIERS, PRODUCT_CATEGORIES, PRODUCTS } from "@/config"
+import { PRICING, PRODUCT_CATEGORIES } from "@/config"
 import { cn, currencyFormatter } from "@/utils"
 import Link from "next/link"
+import { Button, buttonVariants } from "@/components/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 import {
   Select,
@@ -16,14 +24,15 @@ import {
 } from "@/components/ui/select"
 import { useEffect, useState } from "react"
 
-type PRICING = typeof PRICING_TIERS
+type PRICING = typeof PRICING
 
 const PricingCard = () => {
   const [pricing, setPricing] = useState<PRICING>([])
   const [filter, setFilter] = useState<string>(PRODUCT_CATEGORIES.CLOUD)
+  const [tabVal, setTabVal] = useState("")
 
   useEffect(() => {
-    const result = PRICING_TIERS.filter((item) => item.category === filter)
+    const result = PRICING.filter((item) => item.category.id === filter)
 
     setPricing(result)
   }, [filter])
@@ -86,80 +95,189 @@ const PricingCard = () => {
         </Select>
       </div>
 
-      {pricing.map((tier, index) => (
-        <div
-          key={index}
-          className={cn(
-            "bg-background mx-auto mt-16 max-w-2xl rounded-3xl border sm:mt-20 lg:mx-0 lg:flex lg:max-w-none",
-            tier.popular && "ring-1 ring-brand-700"
-          )}
-        >
-          <div className="p-8 sm:p-10 lg:flex-auto">
-            <h3 className="font-san text-3xl font-semibold tracking-tight text-primary">
-              {tier.title}
-            </h3>
+      <Card className="w-full font-san shadow-none border-none mt-6 px-0">
+        {pricing.map((category) => {
+          if (category.type === "direct") {
+            return (
+              <CardContent key={category.category.id} className="px-0">
+                <div className="container px-0 md:px-4 py-16 mx-auto">
+                  <div className="grid gap-8 md:grid-cols-3">
+                    {category.tiers.map((tier) => (
+                      <Card
+                        key={tier.title}
+                        className={cn(
+                          "relative bg-white",
+                          tier.popular && "border-2 border-brand-700"
+                        )}
+                      >
+                        <CardHeader className="pb-8">
+                          <h3 className="flex items-baseline text-xl font-normal mb-6">
+                            {tier.title}
+                          </h3>
+                          <div className="flex items-baseline text-5xl font-normal">
+                            {currencyFormatter.format(tier.price)}
+                          </div>
+                          <p className="text-base text-muted-foreground">
+                            Per month
+                          </p>
+                        </CardHeader>
+                        <CardContent className="grid gap-6">
+                          {tier.inverse ? (
+                            <Link
+                              href={tier.href}
+                              prefetch
+                              className={cn(
+                                "w-full !rounded-full !text-lg",
+                                buttonVariants({ variant: "outline" })
+                              )}
+                            >
+                              {tier.buttonText}
+                            </Link>
+                          ) : (
+                            <Link
+                              href={tier.href}
+                              prefetch
+                              className={cn(
+                                "w-full !rounded-full !text-lg",
+                                buttonVariants({ variant: "default" })
+                              )}
+                            >
+                              {tier.buttonText}
+                            </Link>
+                          )}
 
-            <p className=" mt-5 font-san text-base tracking-tight text-muted-foreground">
-              {tier.description}
-            </p>
+                          <div className="grid gap-5">
+                            <h4 className="flex-none text-sm font-semibold leading-6 text-brand-700">
+                              What's included
+                            </h4>
+                            <ul className="grid gap-4">
+                              {tier.features.map((feat) => (
+                                <li
+                                  key={feat}
+                                  className="flex items-center gap-2"
+                                >
+                                  <section className="size-5">
+                                    <Icons.check
+                                      fill="#007D2E"
+                                      className="size-5"
+                                    />
+                                  </section>
 
-            <div className="mt-6 flex items-center gap-x-4">
-              <h4 className="flex-none text-sm font-semibold leading-6 text-brand-700">
-                What's included
-              </h4>
-              <div className="h-px flex-auto bg-border" />
-            </div>
+                                  <span>{feat}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+              </CardContent>
+            )
+          } else {
+            return (
+              <>
+                <CardHeader key={category.category.id} className="px-0">
+                  <Tabs defaultValue={category.groups[0].name} className="mb-4">
+                    <TabsList>
+                      {category.groups.map((group) => (
+                        <TabsTrigger
+                          key={group.name}
+                          value={group.name}
+                          className="px-6"
+                          onClick={() => setTabVal(group.name)}
+                        >
+                          {group.name}
+                        </TabsTrigger>
+                      ))}
+                    </TabsList>
+                  </Tabs>
+                  <CardDescription className="!mt-6 font-san text-lg tracking-tight text-muted-foreground">
+                    {category.description}
+                  </CardDescription>
+                </CardHeader>
 
-            <ul className="mt-8 grid grid-cols-1 gap-4 text-sm/6 text-muted-foreground sm:grid-cols-2 sm:gap-6">
-              {tier.features.map((feature) => (
-                <li key={feature} className="flex gap-3">
-                  <Icons.check fill="#007D2E" className="size-5" />
-                  {feature}
-                </li>
-              ))}
-            </ul>
-          </div>
+                <CardContent className="px-0">
+                  <div className="container px-0 py-16 mx-auto">
+                    <div className="grid gap-8 md:grid-cols-3">
+                      {(
+                        category.groups.find((item) => item.name === tabVal) ||
+                        category.groups[0]
+                      ).tiers.map((tier) => (
+                        <Card
+                          key={tier.title}
+                          className={cn(
+                            "relative bg-white",
+                            tier.popular && "border-2 border-brand-700"
+                          )}
+                        >
+                          <CardHeader className="pb-8">
+                            <div className="flex items-baseline text-5xl font-normal">
+                              {currencyFormatter.format(tier.price)}
+                            </div>
+                            <p className="text-base text-muted-foreground">
+                              Per month
+                            </p>
+                          </CardHeader>
+                          <CardContent className="grid gap-6">
+                            {tier.inverse ? (
+                              <Link
+                                href={tier.href}
+                                prefetch
+                                className={cn(
+                                  "w-full !rounded-full !text-lg",
+                                  buttonVariants({ variant: "outline" })
+                                )}
+                              >
+                                {tier.buttonText}
+                              </Link>
+                            ) : (
+                              <Link
+                                href={tier.href}
+                                prefetch
+                                className={cn(
+                                  "w-full !rounded-full !text-lg",
+                                  buttonVariants({ variant: "default" })
+                                )}
+                              >
+                                {tier.buttonText}
+                              </Link>
+                            )}
 
-          <div className="-mt-2 p-2 lg:mt-0 lg:w-full lg:max-w-md lg:flex-shrink-0">
-            <div className="h-full rounded-2xl bg-[#f4f5ff] py-8 text-center lg:flex lg:flex-col lg:justify-center">
-              <div className="mx-auto max-w-xs py-8">
-                <p className="text-base font-semibold text-muted-foreground">
-                  {tier.headline}
-                </p>
+                            <div className="grid gap-5">
+                              <h4 className="flex-none text-sm font-semibold leading-6 text-brand-700">
+                                What's included
+                              </h4>
+                              <ul className="grid gap-4">
+                                {tier.features.map((feat) => (
+                                  <li
+                                    key={feat}
+                                    className="flex items-center gap-2"
+                                  >
+                                    <section className="size-5">
+                                      <Icons.check
+                                        fill="#007D2E"
+                                        className="size-5"
+                                      />
+                                    </section>
 
-                {tier.free ? (
-                  <p className="mt-6 flex items-baseline justify-center gap-x-2">
-                    <span className="text-5xl font-bold tracking-tight text-primary">
-                      Free
-                    </span>
-                  </p>
-                ) : (
-                  <p className="mt-6 flex items-baseline justify-center gap-x-2">
-                    <span className="text-4xl font-bold tracking-tight text-primary">
-                      {currencyFormatter.format(tier.price)}
-                    </span>
-                    <span className="text-sm font-semibold leading-6 tracking-wide text-muted-foreground">
-                      MONTHLY
-                    </span>
-                  </p>
-                )}
-
-                <Link
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href={tier.href}
-                  className={cn(
-                    buttonVariants({ variant: "default" }),
-                    "mt-6 px-20"
-                  )}
-                >
-                  {tier.buttonText}
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      ))}
+                                    <span>{feat}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  </div>
+                </CardContent>
+              </>
+            )
+          }
+        })}
+      </Card>
     </div>
   )
 }

@@ -3,6 +3,7 @@ import { Metadata } from "next"
 import { Heading } from "@/components/heading"
 import { MaxWidthWrapper } from "@/components/max-width-wrapper"
 import PricingCard from "@/components/pricing-card"
+import { Separator } from "@/components/ui/separator"
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL!),

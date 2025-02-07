@@ -3,8 +3,54 @@ import { MainNavItem } from "../types"
 import { CloudCog } from "lucide-react"
 import { Icons } from "./components/icons"
 
+type BaseTierFeatures = {
+  title: string
+  headline: string
+  href: string
+  buttonText: string
+  popular: boolean
+  inverse: boolean
+  free: boolean
+  price: number
+  features: string[]
+}
+
+type ProductCategory = {
+  id: string
+  name: string
+}
+
+// For categories with direct pricing tiers
+type DirectPricingCategory = {
+  type: "direct"
+  category: ProductCategory
+  description?: string
+  tiers: BaseTierFeatures[]
+}
+
+// For grouped pricing tiers
+type PricingGroup = {
+  name: string
+  description?: string
+  tiers: BaseTierFeatures[]
+}
+
+// For categories with grouped pricing tiers
+type GroupedPricingCategory = {
+  type: "grouped"
+  category: ProductCategory
+  description: string
+  groups: PricingGroup[]
+}
+
+// Union type for a single category
+type PricingCategory = DirectPricingCategory | GroupedPricingCategory
+
+// Array type for all pricing categories
+type PricingCategories = PricingCategory[]
+
 export enum PRODUCT_CATEGORIES {
-  CLOUD = "web hosting",
+  CLOUD = "cloud compute",
   WORDPRESS = "wordpress",
   BARE = "bare metal",
   KUBERNETES = "kubernetes",
@@ -37,14 +83,6 @@ export const PRODUCTS = [
     href: "/products/bare-metal",
     category: PRODUCT_CATEGORIES.BARE,
   },
-  // {
-  //   title: "Kubernetes",
-  //   description:
-  //     "Kubernetes is a managed solution that is easy to scale and includes a 99.95% SLA and free control plane.",
-  //   icon: Icons.kubernetes,
-  //   href: "/products/kubernetes",
-  //   category: PRODUCT_CATEGORIES.KUBERNETES,
-  // },
   {
     title: "AI / ML",
     description:
@@ -421,6 +459,191 @@ export const PRICING_TIERS = [
 ]
 
 export const FREE_HOSTING = PRICING_TIERS.find((item) => item.free)
+
+export const PRICING: PricingCategories = [
+  {
+    type: "grouped",
+    description:
+      "These virtual machines run atop shared vCPUs, and are suitable for many business and personal applications: low traffic websites, blogs, CMS, dev/test environments, small databases, and much more.",
+    category: {
+      id: PRODUCT_CATEGORIES.CLOUD,
+      name: PRODUCT_CATEGORIES.CLOUD,
+    },
+    groups: [
+      {
+        name: "Regular Perfomance",
+        description: "Standard computing options for everyday workloads",
+        tiers: [
+          {
+            title: "Regular Compute",
+            href: "/products/cloud-compute",
+            headline: "Easy-to-use, affordable VMs for many common workloads",
+            buttonText: "Get Started",
+            popular: false,
+            inverse: true,
+            free: true,
+            price: 0,
+            features: [
+              "1 vCPU core",
+              "512 MB of system RAM.",
+              "500 GB of monthly data transfer.",
+              "10 GB of  NVMe disk space",
+            ],
+          },
+          {
+            title: "Optimized Compute",
+            href: "/products/cloud-compute",
+            headline:
+              "No noisy neighbors on these powerful VMs with built-in NVMe SSD.",
+            price: 15,
+            buttonText: "Get Started",
+            popular: true,
+            inverse: false,
+            free: false,
+            features: [
+              "2 vCPUs core",
+              "2 GB of system RAM.",
+              "3000 GB of monthly data transfer.",
+              "65 GB of NVMe disk space",
+            ],
+          },
+          {
+            title: "High Performance Compute",
+            href: "/products/cloud-compute",
+            headline: "Level up with more power and enhanced features.",
+            price: 40,
+            buttonText: "Get Started",
+            popular: false,
+            inverse: false,
+            free: false,
+            features: [
+              "4 vCPUs core",
+              "8 GB of system RAM.",
+              "5000 GB of monthly data transfer.",
+              "160 GB of NVMe disk space",
+            ],
+          },
+        ],
+      },
+      {
+        name: "High Perfomance",
+        description: "Standard computing options for everyday workloads",
+        tiers: [
+          {
+            title: "Regular Compute",
+            href: "/products/cloud-compute",
+            headline: "Easy-to-use, affordable VMs for many common workloads",
+            buttonText: "Get Started",
+            popular: false,
+            inverse: true,
+            free: false,
+            price: 6,
+            features: [
+              "1 vCPU core",
+              "1 GB of system RAM.",
+              "2000 GB of monthly data transfer.",
+              "25 GB of NVMe disk space",
+            ],
+          },
+          {
+            title: "Optimized Compute",
+            href: "/products/cloud-compute",
+            headline:
+              "No noisy neighbors on these powerful VMs with built-in NVMe SSD.",
+            price: 18,
+            buttonText: "Get Started",
+            popular: true,
+            inverse: false,
+            free: false,
+            features: [
+              "2 vCPUs core",
+              "2 GiB of system RAM.",
+              "4000 GiB of monthly data transfer.",
+              "60 GB of NVMe disk space",
+            ],
+          },
+          {
+            title: "High Performance Compute",
+            href: "/products/cloud-compute",
+            headline: "Level up with more power and enhanced features.",
+            price: 48,
+            buttonText: "Get Started",
+            popular: false,
+            inverse: false,
+            free: false,
+            features: [
+              "4 vCPUs core",
+              "8 GiB of system RAM.",
+              "6000 GiB of monthly data transfer.",
+              "180 GB of NVMe disk space",
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    type: "direct",
+    description: "",
+    category: {
+      id: PRODUCT_CATEGORIES.BARE,
+      name: PRODUCT_CATEGORIES.BARE,
+    },
+    tiers: [
+      {
+        title: "Essential",
+        href: "/products/bare-metal",
+        headline: "Perfect for Growing Businesses and Development Teams",
+        price: 120,
+        buttonText: "Get Started",
+        popular: false,
+        inverse: true,
+        free: false,
+        features: [
+          "12 x 240 GB SSD",
+          "4 cores / 8 threads @ 3.8GHz",
+          "32 GB RAM",
+          "5 TB Bandwidth",
+          "10 Gbps Network",
+        ],
+      },
+      {
+        title: "Professional",
+        href: "/products/bare-metal",
+        headline: "Engineered for High-Performance Applications",
+        price: 185,
+        buttonText: "Get Started",
+        popular: false,
+        inverse: false,
+        free: false,
+        features: [
+          "2 x 960 GB SSD",
+          "6 cores / 12 threads @ 4GHz",
+          "32 GB RAM",
+          "10 TB Bandwidth",
+          "10 Gbps Network",
+        ],
+      },
+      {
+        title: "Enterprise",
+        href: "/products/bare-metal",
+        headline: "Ultimate Performance for Mission-Critical Operations",
+        price: 350,
+        buttonText: "Get Started",
+        popular: true,
+        inverse: false,
+        free: false,
+        features: [
+          "2 x 1.92 TB NVMe",
+          "8 cores / 16 threads @ 3.2GHz",
+          "128 GB RAM",
+          "10 TB Bandwidth",
+          "10 Gbps Network",
+        ],
+      },
+    ],
+  },
+]
 
 const SOCIAL_LINKS = {
   x: "https://twitter.com/Sinphox",

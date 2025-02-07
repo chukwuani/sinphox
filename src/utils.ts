@@ -14,6 +14,7 @@ export const dateFormatter = new Intl.DateTimeFormat("en-US", {
 export const currencyFormatter = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
+  trailingZeroDisplay: "stripIfInteger",
 })
 
 export const shortFormatter = new Intl.DateTimeFormat("en-US", {
