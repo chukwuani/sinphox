@@ -65,12 +65,12 @@ const Hero = () => {
         </div>
       </section>
 
-      <p
+      {/* <p
         className="text-[1.5rem] sm:text-[2rem] text-center !leading-7 font-san font-light text-primary animate-fade-up h-11 mt-8"
         style={{ animationDelay: "0.30s", animationFillMode: "both" }}
       >
         Trusted by 200+ customers
-      </p>
+      </p> */}
     </section>
   )
 }

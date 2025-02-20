@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { DM_Sans, EB_Garamond } from "next/font/google"
 import { GeistSans } from "geist/font/sans"
+import { NuqsAdapter } from "nuqs/adapters/next/app"
 
 import { Toaster } from "@/components/ui/sonner"
 import { Providers } from "@/components/providers"
@@ -94,7 +95,9 @@ export default function RootLayout({
       className={cn(dmSans.variable, eb_garamond.variable, GeistSans.variable)}
     >
       <body className="min-h-[calc(100vh-1px)] flex flex-col font-san bg-background text-primary antialiased relative flex-1 overflow-x-hidden">
-        <Providers>{children}</Providers>
+        <Providers>
+          <NuqsAdapter>{children}</NuqsAdapter>
+        </Providers>
         <Toaster richColors />
       </body>
     </html>

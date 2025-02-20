@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -19,6 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "./ui/select"
+import { useFeaturesStore } from "@/store/useFeatures"
 
 interface ReserveFormProps {
   productName: string
@@ -26,6 +27,11 @@ interface ReserveFormProps {
 }
 const ReserveForm = ({ productName, packages }: ReserveFormProps) => {
   const [loading, setLoading] = useState(false)
+  const { specs } = useFeaturesStore((state) => state)
+
+  // useEffect(() => {
+  //   console.log(specs)
+  // }, [specs])
 
   const {
     register,

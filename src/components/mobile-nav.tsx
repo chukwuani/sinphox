@@ -70,10 +70,10 @@ export function MobileNav() {
 
                   <section className="-mx-2 flex flex-1 flex-col">
                     {siteConfig.mainNav.map((item, index) => (
-                      <>
+                      <section key={item.title + index} className="w-full">
                         {item.items ? (
                           <Accordion
-                            key={index}
+                            key={item.title + index}
                             type="multiple"
                             className="w-full"
                           >
@@ -108,7 +108,7 @@ export function MobileNav() {
                           </Accordion>
                         ) : (
                           <Link
-                            key={index}
+                            key={item.title + index}
                             href={item.href}
                             onClick={() => setOpen(false)}
                             className="group inline-flex w-full rounded-md bg-background px-2 py-4 text-sm font-normal transition-colors hover:underline hover:text-accent-foreground focus:underline focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:underline data-[state=open]:underline"
@@ -116,7 +116,7 @@ export function MobileNav() {
                             {item.title}
                           </Link>
                         )}
-                      </>
+                      </section>
                     ))}
                   </section>
                 </section>

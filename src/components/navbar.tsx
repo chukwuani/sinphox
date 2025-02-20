@@ -30,7 +30,7 @@ export const Navbar = () => {
           <p className="text-sm text-white">
             Host your website for FREE with reliable, fast, and easy-to-use web
             servers{" "}
-            <Link href="/pricing" className="underline">
+            <Link href="/pricing?hosting=web+hosting" className="underline">
               Reserve Now
             </Link>
           </p>
