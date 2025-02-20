@@ -23,7 +23,7 @@ import { useFeaturesStore } from "@/store/useFeatures"
 
 interface ReserveFormProps {
   productName: string
-  packages: string[]
+  packages?: string[]
 }
 const ReserveForm = ({ productName, packages }: ReserveFormProps) => {
   const [loading, setLoading] = useState(false)
@@ -153,34 +153,36 @@ const ReserveForm = ({ productName, packages }: ReserveFormProps) => {
           required
         />
 
-        <Select
-          onValueChange={(newValue) => {
-            setValue("package", newValue)
-            clearErrors("package")
-          }}
-          defaultValue={defaultValues?.package}
-        >
-          <SelectTrigger
-            className={cn(
-              "bg-brand-25 border-0 h-11 text-base font-light capitalize placeholder:text-muted-foreground",
-              errors.package && "ring-2 !ring-destructive ring-offset-2"
-            )}
-            id="select-package"
+        {packages && packages.length > 0 && (
+          <Select
+            onValueChange={(newValue) => {
+              setValue("package", newValue)
+              clearErrors("package")
+            }}
+            defaultValue={defaultValues?.package}
           >
-            <SelectValue
-              className="text-muted-foreground"
-              placeholder="Select package"
-            />
-          </SelectTrigger>
+            <SelectTrigger
+              className={cn(
+                "bg-brand-25 border-0 h-11 text-base font-light capitalize placeholder:text-muted-foreground",
+                errors.package && "ring-2 !ring-destructive ring-offset-2"
+              )}
+              id="select-package"
+            >
+              <SelectValue
+                className="text-muted-foreground"
+                placeholder="Select package"
+              />
+            </SelectTrigger>
 
-          <SelectContent>
-            {packages.map((item) => (
-              <SelectItem key={item} className="capitalize" value={item}>
-                {item}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+            <SelectContent>
+              {packages.map((item) => (
+                <SelectItem key={item} className="capitalize" value={item}>
+                  {item}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
 
         <Textarea
           {...register("message")}
