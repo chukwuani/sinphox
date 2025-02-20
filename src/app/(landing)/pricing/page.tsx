@@ -3,7 +3,13 @@ import { Metadata } from "next"
 import { Heading } from "@/components/heading"
 import { MaxWidthWrapper } from "@/components/max-width-wrapper"
 import PricingCard from "@/components/pricing-card"
-import { Separator } from "@/components/ui/separator"
+
+import dynamic from "next/dynamic"
+
+const DynamicComponentWithNoSSR = dynamic(
+  () => import("@/components/pricing-card"),
+  { ssr: false }
+)
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL!),
@@ -24,7 +30,7 @@ const Page = () => {
           </p>
         </div>
 
-        <PricingCard />
+        <DynamicComponentWithNoSSR />
       </MaxWidthWrapper>
     </div>
   )
