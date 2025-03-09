@@ -21,9 +21,7 @@ const config: Config = {
     },
     extend: {
       fontFamily: {
-        heading: ["var(--font-heading)"],
         san: ["var(--font-sans)"],
-        geist: ["var(--font-geist-sans)"],
       },
       colors: {
         brand: {

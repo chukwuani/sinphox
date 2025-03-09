@@ -5,10 +5,10 @@ import { useEffect, useState } from "react"
 import { useQueryState } from "nuqs"
 
 import { PRICING, PRODUCT_CATEGORIES } from "@/config"
-import { cn, currencyFormatter, currencyFormatterShort } from "@/utils"
+import { cn, formatCurrency } from "@/utils"
 
 import { Icons } from "@/components/icons"
-import { Button, buttonVariants } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import {
   Card,
   CardContent,
@@ -33,6 +33,7 @@ import {
   TableRow,
 } from "./ui/table"
 import { useFeaturesStore } from "@/store/useFeatures"
+import { useCountryCheck } from "@/hooks/use-country-check"
 
 type PRICING = typeof PRICING
 
@@ -42,6 +43,11 @@ const PricingCard = () => {
   const [tabVal, setTabVal] = useState("")
 
   const { setSpecs } = useFeaturesStore((state) => state)
+  const { isNigeria, loading } = useCountryCheck()
+
+  useEffect(() => {
+    console.log(isNigeria, loading)
+  }, [loading, isNigeria])
 
   useEffect(() => {
     const result = PRICING.filter(
@@ -119,9 +125,20 @@ const PricingCard = () => {
                           <h3 className="flex items-baseline text-xl font-normal mb-6">
                             {tier.title}
                           </h3>
-                          <div className="flex items-baseline text-5xl font-normal">
-                            {currencyFormatterShort.format(tier.price)}
-                          </div>
+                          {isNigeria ? (
+                            <div className="flex items-baseline text-5xl font-normal">
+                              {formatCurrency(tier.price.nigeria, "NGN", true)}
+                            </div>
+                          ) : (
+                            <div className="flex items-baseline text-5xl font-normal">
+                              {formatCurrency(
+                                tier.price.international,
+                                "USD",
+                                true
+                              )}
+                            </div>
+                          )}
+
                           <p className="text-base text-muted-foreground">
                             Per month
                           </p>
@@ -243,14 +260,24 @@ const PricingCard = () => {
                         category.groups.find((item) => item.name === tabVal) ||
                         category.groups[0]
                       ).tiers.map((tier, index) => (
-                        <TableRow key={tier.price + index}>
+                        <TableRow key={tier.price.international + index}>
                           {tier.features.map((feat) => (
                             <TableCell key={feat}>{feat}</TableCell>
                           ))}
 
-                          <TableCell>
-                            {currencyFormatter.format(tier.price)}
-                          </TableCell>
+                          {isNigeria ? (
+                            <TableCell>
+                              {formatCurrency(tier.price.nigeria, "NGN", false)}
+                            </TableCell>
+                          ) : (
+                            <TableCell>
+                              {formatCurrency(
+                                tier.price.international,
+                                "USD",
+                                false
+                              )}
+                            </TableCell>
+                          )}
 
                           <TableCell className="flex items-center justify-center">
                             <Link
@@ -288,76 +315,6 @@ const PricingCard = () => {
           )
         }
       })}
-
-      {hosting === "web hosting" && (
-        <div
-          className={
-            "bg-background mx-auto mt-16 max-w-2xl rounded-3xl border sm:mt-20 lg:mx-0 lg:flex lg:max-w-none"
-          }
-        >
-          <div className="p-8 sm:p-10 lg:flex-auto">
-            <h3 className="font-san text-3xl font-semibold tracking-tight text-primary">
-              Web Hosting
-            </h3>
-
-            <p className=" mt-5 font-san text-base tracking-tight text-muted-foreground">
-              Get your website online with our web hosting plans. Our plans are
-              designed to grow with your business.
-            </p>
-
-            <div className="mt-6 flex items-center gap-x-4">
-              <h4 className="flex-none text-sm font-semibold leading-6 text-brand-700">
-                What's included
-              </h4>
-              <div className="h-px flex-auto bg-border" />
-            </div>
-
-            <ul className="mt-8 grid grid-cols-1 gap-4 text-sm/6 text-muted-foreground sm:grid-cols-2 sm:gap-6">
-              {[
-                "100 GB SSD storage",
-                "Control panel",
-                "Unlimited free SSL",
-                "Unlimited bandwidth",
-                "99.9% uptime guarantee",
-                "24/7 support",
-              ].map((feature) => (
-                <li key={feature} className="flex gap-3">
-                  <Icons.check fill="#007D2E" className="size-5" />
-                  {feature}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="-mt-2 p-2 lg:mt-0 lg:w-full lg:max-w-md lg:flex-shrink-0">
-            <div className="h-full rounded-2xl bg-[#f4f5ff] py-8 text-center lg:flex lg:flex-col lg:justify-center">
-              <div className="mx-auto max-w-xs py-8">
-                <p className="text-base font-semibold text-muted-foreground">
-                  Everything you need to create your website.
-                </p>
-
-                <p className="mt-6 flex items-baseline justify-center gap-x-2">
-                  <span className="text-5xl font-bold tracking-tight text-primary">
-                    Free
-                  </span>
-                </p>
-
-                <Link
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href={"/products/web-hosting"}
-                  className={cn(
-                    buttonVariants({ variant: "default" }),
-                    "mt-6 px-20"
-                  )}
-                >
-                  Get started
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   )
 }

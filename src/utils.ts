@@ -11,16 +11,17 @@ export const dateFormatter = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
 })
 
-export const currencyFormatter = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-})
-
-export const currencyFormatterShort = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  trailingZeroDisplay: "stripIfInteger",
-})
+export const formatCurrency = (
+  amount: number,
+  currency: "NGN" | "USD",
+  trailingZero: boolean
+) => {
+  return new Intl.NumberFormat(currency === "NGN" ? "en-NG" : "en-US", {
+    style: "currency",
+    currency: currency,
+    trailingZeroDisplay: trailingZero ? "stripIfInteger" : undefined,
+  }).format(amount)
+}
 
 export const shortFormatter = new Intl.DateTimeFormat("en-US", {
   year: "numeric",

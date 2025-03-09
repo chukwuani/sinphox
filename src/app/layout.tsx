@@ -1,20 +1,14 @@
 import type { Metadata } from "next"
-import { DM_Sans, EB_Garamond } from "next/font/google"
-import { GeistSans } from "geist/font/sans"
+import { DM_Sans } from "next/font/google"
 import { NuqsAdapter } from "nuqs/adapters/next/app"
 
 import { Toaster } from "@/components/ui/sonner"
 import { Providers } from "@/components/providers"
-import { cn } from "@/utils"
 
 import "./globals.css"
 import { siteConfig } from "@/config"
 
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-sans" })
-const eb_garamond = EB_Garamond({
-  subsets: ["latin"],
-  variable: "--font-heading",
-})
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL!),
@@ -90,10 +84,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html
-      lang="en"
-      className={cn(dmSans.variable, eb_garamond.variable, GeistSans.variable)}
-    >
+    <html lang="en" className={dmSans.variable}>
       <body className="min-h-[calc(100vh-1px)] flex flex-col font-san bg-background text-primary antialiased relative flex-1 overflow-x-hidden">
         <Providers>
           <NuqsAdapter>{children}</NuqsAdapter>

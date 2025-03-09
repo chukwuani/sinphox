@@ -2,7 +2,6 @@ import { Metadata } from "next"
 
 import { Heading } from "@/components/heading"
 import { MaxWidthWrapper } from "@/components/max-width-wrapper"
-import PricingCard from "@/components/pricing-card"
 
 import dynamic from "next/dynamic"
 

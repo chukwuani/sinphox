@@ -26,19 +26,19 @@ export default function Component() {
             <div className="space-y-1">
               <h3 className="text-xl">Support</h3>
               <a
-                href="mailto:support@sinphox.cloud"
+                href="mailto:support@sinphox.com"
                 className="text-muted-foreground font-light"
               >
-                support@sinphox.cloud
+                support@sinphox.com
               </a>
             </div>
             <div className="space-y-1">
               <h3 className="text-xl">Sales</h3>
               <a
-                href="mailto:sales@sinphox.cloud"
+                href="mailto:sales@sinphox.com"
                 className="text-muted-foreground font-light"
               >
-                sales@sinphox.cloud
+                sales@sinphox.com
               </a>
             </div>
           </div>

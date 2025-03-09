@@ -11,7 +11,10 @@ type BaseTierFeatures = {
   popular: boolean
   inverse: boolean
   free: boolean
-  price: number
+  price: {
+    nigeria: number
+    international: number
+  }
   features: string[]
 }
 
@@ -56,6 +59,7 @@ export enum PRODUCT_CATEGORIES {
   KUBERNETES = "kubernetes",
   CLOUDGPU = "cloud GPU",
   DATABASES = "databases",
+  WEBHOSTING = "web hosting",
 }
 
 export const PRODUCTS = [
@@ -480,7 +484,10 @@ export const PRICING: PricingCategories = [
             popular: false,
             inverse: true,
             free: true,
-            price: 4,
+            price: {
+              nigeria: 6000,
+              international: 4,
+            },
             features: ["512 MiB", "1 vCPU", "500 GiB", "10 GiB", "$0.00595"],
           },
           {
@@ -488,7 +495,10 @@ export const PRICING: PricingCategories = [
             href: "/products/cloud-compute",
             headline:
               "No noisy neighbors on these powerful VMs with built-in NVMe SSD.",
-            price: 6,
+            price: {
+              nigeria: 9000,
+              international: 6,
+            },
             buttonText: "Get Started",
             popular: true,
             inverse: false,
@@ -499,7 +509,10 @@ export const PRICING: PricingCategories = [
             title: "",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
-            price: 12,
+            price: {
+              nigeria: 18000,
+              international: 12,
+            },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
@@ -510,7 +523,10 @@ export const PRICING: PricingCategories = [
             title: "",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
-            price: 18,
+            price: {
+              nigeria: 27000,
+              international: 18,
+            },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
@@ -521,7 +537,10 @@ export const PRICING: PricingCategories = [
             title: "",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
-            price: 24,
+            price: {
+              nigeria: 36000,
+              international: 24,
+            },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
@@ -532,7 +551,10 @@ export const PRICING: PricingCategories = [
             title: "",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
-            price: 48,
+            price: {
+              nigeria: 72000,
+              international: 48,
+            },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
@@ -543,7 +565,10 @@ export const PRICING: PricingCategories = [
             title: "",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
-            price: 96,
+            price: {
+              nigeria: 144000,
+              international: 96,
+            },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
@@ -564,8 +589,10 @@ export const PRICING: PricingCategories = [
             popular: false,
             inverse: true,
             free: false,
-            price: 8,
-
+            price: {
+              nigeria: 12000,
+              international: 8,
+            },
             features: ["1 GiB", "1 vCPU", "1000 GiB", "35 GiB", "$0.01190"],
           },
           {
@@ -573,7 +600,10 @@ export const PRICING: PricingCategories = [
             href: "/products/cloud-compute",
             headline:
               "No noisy neighbors on these powerful VMs with built-in NVMe SSD.",
-            price: 16,
+            price: {
+              nigeria: 24000,
+              international: 16,
+            },
             buttonText: "Get Started",
             popular: true,
             inverse: false,
@@ -584,7 +614,10 @@ export const PRICING: PricingCategories = [
             title: "High Performance Compute",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
-            price: 24,
+            price: {
+              nigeria: 36000,
+              international: 24,
+            },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
@@ -595,7 +628,10 @@ export const PRICING: PricingCategories = [
             title: "High Performance Compute",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
-            price: 32,
+            price: {
+              nigeria: 48000,
+              international: 32,
+            },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
@@ -606,7 +642,10 @@ export const PRICING: PricingCategories = [
             title: "High Performance Compute",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
-            price: 48,
+            price: {
+              nigeria: 72000,
+              international: 48,
+            },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
@@ -617,7 +656,10 @@ export const PRICING: PricingCategories = [
             title: "High Performance Compute",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
-            price: 64,
+            price: {
+              nigeria: 96000,
+              international: 64,
+            },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
@@ -628,7 +670,10 @@ export const PRICING: PricingCategories = [
             title: "High Performance Compute",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
-            price: 96,
+            price: {
+              nigeria: 144000,
+              international: 96,
+            },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
@@ -639,7 +684,10 @@ export const PRICING: PricingCategories = [
             title: "High Performance Compute",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
-            price: 128,
+            price: {
+              nigeria: 192000,
+              international: 128,
+            },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
@@ -650,7 +698,10 @@ export const PRICING: PricingCategories = [
             title: "High Performance Compute",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
-            price: 192,
+            price: {
+              nigeria: 288000,
+              international: 192,
+            },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
@@ -680,7 +731,10 @@ export const PRICING: PricingCategories = [
         title: "Essential",
         href: "/products/bare-metal",
         headline: "Perfect for Growing Businesses and Development Teams",
-        price: 120,
+        price: {
+          nigeria: 180000,
+          international: 120,
+        },
         buttonText: "Get Started",
         popular: false,
         inverse: true,
@@ -697,7 +751,10 @@ export const PRICING: PricingCategories = [
         title: "Professional",
         href: "/products/bare-metal",
         headline: "Engineered for High-Performance Applications",
-        price: 185,
+        price: {
+          nigeria: 277500,
+          international: 185,
+        },
         buttonText: "Get Started",
         popular: false,
         inverse: false,
@@ -714,7 +771,10 @@ export const PRICING: PricingCategories = [
         title: "Enterprise",
         href: "/products/bare-metal",
         headline: "Ultimate Performance for Mission-Critical Operations",
-        price: 350,
+        price: {
+          nigeria: 525000,
+          international: 350,
+        },
         buttonText: "Get Started",
         popular: true,
         inverse: false,
@@ -725,6 +785,80 @@ export const PRICING: PricingCategories = [
           "128 GB RAM",
           "10 TB Bandwidth",
           "10 Gbps Network",
+        ],
+      },
+    ],
+  },
+  {
+    type: "direct",
+    description:
+      "From beginner to enterprise scale, we've got you covered. Start your journey at just $1/month with the basics you need, level up with enhanced features for growing businesses. Ideal for everything from personal blogs and portfolios to high-traffic enterprise applications.",
+    category: {
+      id: PRODUCT_CATEGORIES.WEBHOSTING,
+      name: PRODUCT_CATEGORIES.WEBHOSTING,
+    },
+    tiers: [
+      {
+        title: "Regular",
+        href: "/products/web-hosting",
+        headline: "Everything you need to create your website.",
+        price: {
+          nigeria: 1500,
+          international: 1,
+        },
+        buttonText: "Get Started",
+        popular: false,
+        inverse: true,
+        free: false,
+        features: [
+          "100 GB SSD storage",
+          "Control panel",
+          "Unlimited free SSL",
+          "Unlimited bandwidth",
+          "99.9% uptime guarantee",
+          "24/7 support",
+        ],
+      },
+      {
+        title: "Premium",
+        href: "/products/web-hosting",
+        headline: "Level up with more power and enhanced features.",
+        price: {
+          nigeria: 6000,
+          international: 4,
+        },
+        buttonText: "Get Started",
+        popular: false,
+        inverse: false,
+        free: false,
+        features: [
+          "100 GB SSD storage",
+          "Control panel",
+          "Unlimited free SSL",
+          "Unlimited bandwidth",
+          "99.9% uptime guarantee",
+          "24/7 support",
+        ],
+      },
+      {
+        title: "Enterprise",
+        href: "/products/web-hosting",
+        headline: "Enjoy the ultimate in web hosting performance.",
+        price: {
+          nigeria: 12000,
+          international: 8,
+        },
+        buttonText: "Get Started",
+        popular: true,
+        inverse: false,
+        free: false,
+        features: [
+          "100 GB SSD storage",
+          "Control panel",
+          "Unlimited free SSL",
+          "Unlimited bandwidth",
+          "99.9% uptime guarantee",
+          "24/7 support",
         ],
       },
     ],
@@ -810,8 +944,8 @@ export const siteConfig = {
       title: "Contact",
       items: [
         {
-          title: "support@sinphox.cloud",
-          href: "mailto:support@sinphox.cloud",
+          title: "support@sinphox.com",
+          href: "mailto:support@sinphox.com",
           external: true,
         },
         {
