@@ -19,7 +19,8 @@ export const formatCurrency = (
   return new Intl.NumberFormat(currency === "NGN" ? "en-NG" : "en-US", {
     style: "currency",
     currency: currency,
-    trailingZeroDisplay: trailingZero ? "stripIfInteger" : undefined,
+    trailingZeroDisplay: trailingZero ? "auto" : "stripIfInteger",
+    maximumFractionDigits: 10,
   }).format(amount)
 }
 

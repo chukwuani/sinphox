@@ -5,7 +5,7 @@ import { buttonVariants } from "@/components/ui/button"
 import ReserveForm from "@/components/reserve-form"
 
 import { cn } from "@/utils"
-import { PRICING, PRODUCT_CATEGORIES } from "@/config"
+import { PRODUCT_CATEGORIES } from "@/config"
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL!),
@@ -13,14 +13,6 @@ export const metadata: Metadata = {
 }
 
 export default function Component() {
-  const packages = PRICING.filter(
-    (item) => item.category.id === PRODUCT_CATEGORIES.BARE
-  ).map((item) =>
-    item.type === "direct"
-      ? item.tiers.map((item) => item.title)
-      : item.groups.map((item) => item.name)
-  )
-
   return (
     <div className="w-full min-h-screen bg-background p-6 lg:p-12 flex items-center justify-center relative overflow-hidden">
       <div className="w-full max-w-6xl grid lg:grid-cols-2 gap-12 items-start z-10">
@@ -54,7 +46,10 @@ export default function Component() {
           </div>
         </div>
 
-        <ReserveForm productName="Bare Metal" packages={packages.flat()} />
+        <ReserveForm
+          productName="Bare Metal"
+          category={PRODUCT_CATEGORIES.BARE}
+        />
       </div>
 
       <svg

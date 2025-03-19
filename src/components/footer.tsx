@@ -12,19 +12,16 @@ import { Shell } from "./shell"
 import { buttonVariants } from "./ui/button"
 
 export default function Footer() {
+  const currentYear = new Date().getFullYear()
   return (
     <footer className="w-full flex justify-center p-6 sm:p-12 sm:pb-8 bg-brand-25 z-20 relative">
       <Shell className="!p-0">
         <section
           id="footer-content"
           aria-labelledby="footer-content-heading"
-          className="flex flex-col gap-10 lg:flex-row lg:gap-20 mb-4"
+          className="flex flex-col gap-10 xl:flex-row lg:gap-20 mb-4"
         >
-          <section
-            className="max-w-[200px] w-full"
-            id="footer-branding"
-            aria-labelledby="footer-branding-heading"
-          >
+          <div className="space-y-6 max-w-[250px] col-span-1">
             <Link
               href="/"
               className="flex items-center gap-2 font-normal font-san"
@@ -42,7 +39,28 @@ export default function Footer() {
                 Sinphox
               </span>
             </Link>
-          </section>
+
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              We offer a wide range of hosting plans to suit your needs.
+            </p>
+
+            <div className="flex items-center space-x-1">
+              <Link
+                href={siteConfig.links.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className={cn(
+                  buttonVariants({
+                    size: "icon",
+                    variant: "ghost",
+                  })
+                )}
+              >
+                <Icons.instagram className="size-6" aria-hidden="true" />
+                <span className="sr-only">Instagram</span>
+              </Link>
+            </div>
+          </div>
 
           <section
             id="footer-links"
@@ -74,58 +92,11 @@ export default function Footer() {
           <JoinNewsletterForm />
         </section>
 
-        <section
-          id="footer-bottom"
-          aria-labelledby="footer-bottom-heading"
-          className="flex justify-end items-center space-x-4"
-        >
-          <div className="flex items-center space-x-1">
-            <Link
-              href={siteConfig.links.x}
-              target="_blank"
-              rel="noreferrer"
-              className={cn(
-                buttonVariants({
-                  size: "icon",
-                  variant: "ghost",
-                })
-              )}
-            >
-              <Icons.x className="size-6" aria-hidden="true" />
-              <span className="sr-only">Twitter</span>
-            </Link>
-
-            <Link
-              href={siteConfig.links.facebook}
-              target="_blank"
-              rel="noreferrer"
-              className={cn(
-                buttonVariants({
-                  size: "icon",
-                  variant: "ghost",
-                })
-              )}
-            >
-              <Icons.facebook className="size-6" aria-hidden="true" />
-              <span className="sr-only">Facebook</span>
-            </Link>
-
-            <Link
-              href={siteConfig.links.instagram}
-              target="_blank"
-              rel="noreferrer"
-              className={cn(
-                buttonVariants({
-                  size: "icon",
-                  variant: "ghost",
-                })
-              )}
-            >
-              <Icons.instagram className="size-6" aria-hidden="true" />
-              <span className="sr-only">Instagram</span>
-            </Link>
+        <div className="flex flex-col md:flex-row justify-end items-center gap-4 w-full">
+          <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+            <span>© {currentYear} Sinphox Ltd. All Rights Reserved.</span>
           </div>
-        </section>
+        </div>
       </Shell>
     </footer>
   )

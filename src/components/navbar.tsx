@@ -28,8 +28,8 @@ export const Navbar = () => {
       {pathname === "/" && (
         <section className="bg-brand-700 w-full flex items-center justify-center px-6 py-3">
           <p className="text-sm text-white">
-            Host your website for FREE with reliable, fast, and easy-to-use web
-            servers{" "}
+            Host your website with reliable, fast, and easy-to-use web
+            servers—starting at just $1{" "}
             <Link href="/pricing?hosting=web+hosting" className="underline">
               Reserve Now
             </Link>

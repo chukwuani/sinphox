@@ -1,6 +1,4 @@
 import { MainNavItem } from "../types"
-
-import { CloudCog } from "lucide-react"
 import { Icons } from "./components/icons"
 
 type BaseTierFeatures = {
@@ -14,6 +12,10 @@ type BaseTierFeatures = {
   price: {
     nigeria: number
     international: number
+    hourly: {
+      nigeria: number
+      international: number
+    }
   }
   features: string[]
 }
@@ -64,10 +66,18 @@ export enum PRODUCT_CATEGORIES {
 
 export const PRODUCTS = [
   {
+    title: "Web Hosting",
+    description:
+      "Get your website online with Sinphox's web hosting services. Our web hosting plans are fast, secure, and reliable.",
+    icon: Icons.webHosting,
+    href: "/products/web-hosting",
+    category: PRODUCT_CATEGORIES.WEBHOSTING,
+  },
+  {
     title: "Virtual machines",
     description:
       "Sinphox VMs are simple, scalable virtual machines for all your web hosting and VPS hosting needs.",
-    icon: CloudCog,
+    icon: Icons.cloud,
     href: "/products/cloud-compute",
     category: PRODUCT_CATEGORIES.CLOUD,
   },
@@ -477,7 +487,7 @@ export const PRICING: PricingCategories = [
         description: "Standard computing options for everyday workloads",
         tiers: [
           {
-            title: "",
+            title: "1",
             href: "/products/cloud-compute",
             headline: "Easy-to-use, affordable VMs for many common workloads",
             buttonText: "Get Started",
@@ -487,93 +497,121 @@ export const PRICING: PricingCategories = [
             price: {
               nigeria: 6000,
               international: 4,
+              hourly: {
+                nigeria: 8,
+                international: 0.00595,
+              },
             },
-            features: ["512 MiB", "1 vCPU", "500 GiB", "10 GiB", "$0.00595"],
+            features: ["512 MiB", "1 vCPU", "500 GiB", "10 GiB"],
           },
           {
-            title: "",
+            title: "2",
             href: "/products/cloud-compute",
             headline:
               "No noisy neighbors on these powerful VMs with built-in NVMe SSD.",
             price: {
               nigeria: 9000,
               international: 6,
+              hourly: {
+                nigeria: 12,
+                international: 0.00893,
+              },
             },
             buttonText: "Get Started",
             popular: true,
             inverse: false,
             free: false,
-            features: ["1 GiB", "1 vCPU", "1000 GiB", "25 GiB", "$0.00893"],
+            features: ["1 GiB", "1 vCPU", "1000 GiB", "25 GiB"],
           },
           {
-            title: "",
+            title: "3",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
             price: {
               nigeria: 18000,
               international: 12,
+              hourly: {
+                nigeria: 25,
+                international: 0.01786,
+              },
             },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
             free: false,
-            features: ["2 GiB", "1 vCPU", "2000 GiB", "50 GiB", "$0.01786"],
+            features: ["2 GiB", "1 vCPU", "2000 GiB", "50 GiB"],
           },
           {
-            title: "",
+            title: "4",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
             price: {
               nigeria: 27000,
               international: 18,
+              hourly: {
+                nigeria: 37,
+                international: 0.02679,
+              },
             },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
             free: false,
-            features: ["2 GiB", "2 vCPUs", "3000 GiB", "60 GiB", "$0.02679"],
+            features: ["2 GiB", "2 vCPUs", "3000 GiB", "60 GiB"],
           },
           {
-            title: "",
+            title: "5",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
             price: {
               nigeria: 36000,
               international: 24,
+              hourly: {
+                nigeria: 49,
+                international: 0.03571,
+              },
             },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
             free: false,
-            features: ["4 GiB", "2 vCPUs", "4000 GiB", "80 GiB", "$0.03571"],
+            features: ["4 GiB", "2 vCPUs", "4000 GiB", "80 GiB"],
           },
           {
-            title: "",
+            title: "6",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
             price: {
               nigeria: 72000,
               international: 48,
+              hourly: {
+                nigeria: 99,
+                international: 0.07143,
+              },
             },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
             free: false,
-            features: ["8 GiB", "4 vCPUs", "5000 GiB", "160 GiB", "$0.07143"],
+            features: ["8 GiB", "4 vCPUs", "5000 GiB", "160 GiB"],
           },
           {
-            title: "",
+            title: "7",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
             price: {
               nigeria: 144000,
               international: 96,
+              hourly: {
+                nigeria: 197,
+                international: 0.14286,
+              },
             },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
             free: false,
-            features: ["16 GiB", "8 vCPUs", "6000 GiB", "320 GiB", "$0.14286"],
+            features: ["16 GiB", "8 vCPUs", "6000 GiB", "320 GiB"],
           },
         ],
       },
@@ -582,7 +620,7 @@ export const PRICING: PricingCategories = [
         description: "Standard computing options for everyday workloads",
         tiers: [
           {
-            title: "Regular Compute",
+            title: "1",
             href: "/products/cloud-compute",
             headline: "Easy-to-use, affordable VMs for many common workloads",
             buttonText: "Get Started",
@@ -592,127 +630,157 @@ export const PRICING: PricingCategories = [
             price: {
               nigeria: 12000,
               international: 8,
+              hourly: {
+                nigeria: 16,
+                international: 0.0119,
+              },
             },
-            features: ["1 GiB", "1 vCPU", "1000 GiB", "35 GiB", "$0.01190"],
+            features: ["1 GiB", "1 vCPU", "1000 GiB", "35 GiB"],
           },
           {
-            title: "Optimized Compute",
+            title: "2",
             href: "/products/cloud-compute",
             headline:
               "No noisy neighbors on these powerful VMs with built-in NVMe SSD.",
             price: {
               nigeria: 24000,
               international: 16,
+              hourly: {
+                nigeria: 33,
+                international: 0.02381,
+              },
             },
             buttonText: "Get Started",
             popular: true,
             inverse: false,
             free: false,
-            features: ["2 GiB", "1 vCPU", "2000 GiB", "70 GiB", "$0.02381"],
+            features: ["2 GiB", "1 vCPU", "2000 GiB", "70 GiB"],
           },
           {
-            title: "High Performance Compute",
+            title: "3",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
             price: {
               nigeria: 36000,
               international: 24,
+              hourly: {
+                nigeria: 49,
+                international: 0.03571,
+              },
             },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
             free: false,
-            features: ["2 GiB", "2 vCPUs", "3000 GiB", "90 GiB", "$0.03571"],
+            features: ["2 GiB", "2 vCPUs", "3000 GiB", "90 GiB"],
           },
           {
-            title: "High Performance Compute",
+            title: "4",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
             price: {
               nigeria: 48000,
               international: 32,
+              hourly: {
+                nigeria: 66,
+                international: 0.04762,
+              },
             },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
             free: false,
-            features: ["4 GiB", "2 vCPUs", "4000 GiB", "120 GiB", "$0.04762"],
+            features: ["4 GiB", "2 vCPUs", "4000 GiB", "120 GiB"],
           },
           {
-            title: "High Performance Compute",
+            title: "5",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
             price: {
               nigeria: 72000,
               international: 48,
+              hourly: {
+                nigeria: 99,
+                international: 0.07143,
+              },
             },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
             free: false,
-            features: ["8 GiB", "2 vCPUs", "5000 GiB", "160 GiB", "$0.07143"],
+            features: ["8 GiB", "2 vCPUs", "5000 GiB", "160 GiB"],
           },
           {
-            title: "High Performance Compute",
+            title: "6",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
             price: {
               nigeria: 96000,
               international: 64,
+              hourly: {
+                nigeria: 132,
+                international: 0.09524,
+              },
             },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
             free: false,
-            features: ["8 GiB", "4 vCPUs", "6000 GiB", "240 GiB", "$0.09524"],
+            features: ["8 GiB", "4 vCPUs", "6000 GiB", "240 GiB"],
           },
           {
-            title: "High Performance Compute",
+            title: "7",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
             price: {
               nigeria: 144000,
               international: 96,
+              hourly: {
+                nigeria: 197,
+                international: 0.14286,
+              },
             },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
             free: false,
-            features: ["16 GiB", "4 vCPUs", "8000 GiB", "320 GiB", "$0.14286"],
+            features: ["16 GiB", "4 vCPUs", "8000 GiB", "320 GiB"],
           },
           {
-            title: "High Performance Compute",
+            title: "8",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
             price: {
               nigeria: 192000,
               international: 128,
+              hourly: {
+                nigeria: 263,
+                international: 0.19048,
+              },
             },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
             free: false,
-            features: ["16 GiB", "8 vCPUs", "9000 GiB", "480 GiB", "$0.19048"],
+            features: ["16 GiB", "8 vCPUs", "9000 GiB", "480 GiB"],
           },
           {
-            title: "High Performance Compute",
+            title: "9",
             href: "/products/cloud-compute",
             headline: "Level up with more power and enhanced features.",
             price: {
               nigeria: 288000,
               international: 192,
+              hourly: {
+                nigeria: 395,
+                international: 0.28571,
+              },
             },
             buttonText: "Get Started",
             popular: false,
             inverse: false,
             free: false,
-            features: [
-              "32 GiB",
-              "8 vCPUs",
-              "10,000 GiB",
-              "640 GiB",
-              "$0.28571",
-            ],
+            features: ["32 GiB", "8 vCPUs", "10,000 GiB", "640 GiB"],
           },
         ],
       },
@@ -734,6 +802,10 @@ export const PRICING: PricingCategories = [
         price: {
           nigeria: 180000,
           international: 120,
+          hourly: {
+            nigeria: 246.58,
+            international: 0.16438,
+          },
         },
         buttonText: "Get Started",
         popular: false,
@@ -754,6 +826,10 @@ export const PRICING: PricingCategories = [
         price: {
           nigeria: 277500,
           international: 185,
+          hourly: {
+            nigeria: 380.14,
+            international: 0.25342,
+          },
         },
         buttonText: "Get Started",
         popular: false,
@@ -774,6 +850,10 @@ export const PRICING: PricingCategories = [
         price: {
           nigeria: 525000,
           international: 350,
+          hourly: {
+            nigeria: 719.18,
+            international: 0.47945,
+          },
         },
         buttonText: "Get Started",
         popular: true,
@@ -805,6 +885,10 @@ export const PRICING: PricingCategories = [
         price: {
           nigeria: 1500,
           international: 1,
+          hourly: {
+            nigeria: 2.05,
+            international: 0.00137,
+          },
         },
         buttonText: "Get Started",
         popular: false,
@@ -826,6 +910,10 @@ export const PRICING: PricingCategories = [
         price: {
           nigeria: 6000,
           international: 4,
+          hourly: {
+            nigeria: 8.22,
+            international: 0.00548,
+          },
         },
         buttonText: "Get Started",
         popular: false,
@@ -847,6 +935,10 @@ export const PRICING: PricingCategories = [
         price: {
           nigeria: 12000,
           international: 8,
+          hourly: {
+            nigeria: 16.44,
+            international: 0.01096,
+          },
         },
         buttonText: "Get Started",
         popular: true,
@@ -866,9 +958,7 @@ export const PRICING: PricingCategories = [
 ]
 
 const SOCIAL_LINKS = {
-  x: "https://twitter.com/Sinphox",
-  instagram: "https://instagram.com/Sinphox",
-  facebook: "https://facebook.com/Sinphox",
+  instagram: "https://instagram.com/taprap247",
 }
 
 export type SiteConfig = typeof siteConfig

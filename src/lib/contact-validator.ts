@@ -26,6 +26,7 @@ export const reserveSchema = z.object({
   }),
   country: z.string().min(1, { message: "Must be 1 or more characters long" }),
   package: z.string().min(1, { message: "Must be 1 or more characters long" }),
+  packageId: z.string().optional(),
   product: z.string().min(1, { message: "Must be 1 or more characters long" }),
   message: z.string().optional(),
 })

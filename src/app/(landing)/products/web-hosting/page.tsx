@@ -1,6 +1,7 @@
 import { Metadata } from "next"
 
 import ReserveForm from "@/components/reserve-form"
+import { PRODUCT_CATEGORIES } from "@/config"
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL!),
@@ -14,19 +15,21 @@ export default function Component() {
         <div className="space-y-12">
           <div className="space-y-6">
             <h1 className="text-5xl font-normal tracking-tight">
-              Launch Your Dream Site Without Spending a Dime
+              Launch Your Dream Site Without Breaking the Bank
             </h1>
             <p className="mt-6 text-lg font-san font-light text-muted-foreground max-w-prose text-pretty">
-              Experience hassle-free web hosting that doesn't cost a dime. Get
-              reliable servers, essential tools, and the support you need to
-              bring your website to life. No hidden fees, no complications -
-              just simple, secure, and completely free hosting for your digital
-              journey.
+              Experience web hosting —starting at just $1. Get reliable servers,
+              essential tools, and the support you need to bring your website to
+              life. No hidden fees, no complications - just simple, secure, and
+              reliable web hosting for your digital journey.
             </p>
           </div>
         </div>
 
-        <ReserveForm productName="Free Web Hosting" />
+        <ReserveForm
+          productName="Free Web Hosting"
+          category={PRODUCT_CATEGORIES.WEBHOSTING}
+        />
       </div>
 
       <svg

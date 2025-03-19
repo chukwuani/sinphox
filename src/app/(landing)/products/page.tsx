@@ -12,7 +12,11 @@ export const metadata: Metadata = {
 }
 
 export default function Component() {
-  const iaasCategories = [PRODUCT_CATEGORIES.CLOUD, PRODUCT_CATEGORIES.BARE]
+  const iaasCategories = [
+    PRODUCT_CATEGORIES.WEBHOSTING,
+    PRODUCT_CATEGORIES.CLOUD,
+    PRODUCT_CATEGORIES.BARE,
+  ]
   return (
     <div className="container mx-auto px-6 md:px-12 py-12">
       {/* Header Section */}
@@ -47,15 +51,6 @@ export default function Component() {
           <h2 className="font-san text-5xl font-normal max-w-[450px] tracking-[-2px]">
             Infrastructure as a Service (IaaS)
           </h2>
-
-          {/* <p
-            className="max-w-[600px] text-lg sm:text-[1.25rem] sm:!leading-8 font-san font-light text-muted-foreground animate-fade-up"
-            style={{ animationDelay: "0.30s", animationFillMode: "both" }}
-          >
-            Take control of your infrastructure with our comprehensive IaaS
-            solutions. From virtual machines to bare metal servers, we provide
-            the robust foundation your business needs to thrive.
-          </p> */}
         </section>
 
         <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 w-auto gap-[4.5rem]">
@@ -90,15 +85,6 @@ export default function Component() {
           <h2 className="font-san text-5xl font-normal max-w-[450px] tracking-[-2px]">
             Platform as a Service (PaaS)
           </h2>
-
-          {/* <p
-            className="max-w-[600px] text-lg sm:text-[1.25rem] sm:!leading-8 font-san font-light text-muted-foreground animate-fade-up"
-            style={{ animationDelay: "0.30s", animationFillMode: "both" }}
-          >
-            Focus on building great applications while we handle the
-            infrastructure. Our PaaS solutions streamline your development
-            process and reduce time-to-market.
-          </p> */}
         </section>
 
         <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 w-auto gap-[4.5rem]">

@@ -32,7 +32,6 @@ import {
   TableHeader,
   TableRow,
 } from "./ui/table"
-import { useFeaturesStore } from "@/store/useFeatures"
 import { useCountryCheck } from "@/hooks/use-country-check"
 
 type PRICING = typeof PRICING
@@ -42,7 +41,6 @@ const PricingCard = () => {
   const [pricing, setPricing] = useState<PRICING>([])
   const [tabVal, setTabVal] = useState("")
 
-  const { setSpecs } = useFeaturesStore((state) => state)
   const { isNigeria, loading } = useCountryCheck()
 
   useEffect(() => {
@@ -127,14 +125,14 @@ const PricingCard = () => {
                           </h3>
                           {isNigeria ? (
                             <div className="flex items-baseline text-5xl font-normal">
-                              {formatCurrency(tier.price.nigeria, "NGN", true)}
+                              {formatCurrency(tier.price.nigeria, "NGN", false)}
                             </div>
                           ) : (
                             <div className="flex items-baseline text-5xl font-normal">
                               {formatCurrency(
                                 tier.price.international,
                                 "USD",
-                                true
+                                false
                               )}
                             </div>
                           )}
@@ -249,8 +247,9 @@ const PricingCard = () => {
                       <TableHead>vCPU</TableHead>
                       <TableHead>Transfer</TableHead>
                       <TableHead>SSD</TableHead>
-                      <TableHead>$/hr</TableHead>
-                      <TableHead>$/mo</TableHead>
+
+                      <TableHead>{isNigeria ? "₦/hr" : "$/hr"}</TableHead>
+                      <TableHead>{isNigeria ? "₦/mo" : "$/mo"}</TableHead>
                       <TableHead />
                     </TableRow>
                   </TableHeader>
@@ -265,6 +264,26 @@ const PricingCard = () => {
                             <TableCell key={feat}>{feat}</TableCell>
                           ))}
 
+                          {/* HOURLY RATE */}
+                          {isNigeria ? (
+                            <TableCell>
+                              {formatCurrency(
+                                tier.price.hourly.nigeria,
+                                "NGN",
+                                true
+                              )}
+                            </TableCell>
+                          ) : (
+                            <TableCell>
+                              {formatCurrency(
+                                tier.price.hourly.international,
+                                "USD",
+                                false
+                              )}
+                            </TableCell>
+                          )}
+
+                          {/* MONTHLY RATE */}
                           {isNigeria ? (
                             <TableCell>
                               {formatCurrency(tier.price.nigeria, "NGN", false)}
@@ -274,7 +293,7 @@ const PricingCard = () => {
                               {formatCurrency(
                                 tier.price.international,
                                 "USD",
-                                false
+                                true
                               )}
                             </TableCell>
                           )}
@@ -283,15 +302,6 @@ const PricingCard = () => {
                             <Link
                               target="_blank"
                               rel="noopener noreferrer"
-                              onClick={() =>
-                                setSpecs(
-                                  "I want" +
-                                    category.groups.find(
-                                      (item) => item.name === tabVal
-                                    )?.name +
-                                    tier.features.join(", ")
-                                )
-                              }
                               href={tier.href}
                               prefetch
                               className={cn(
